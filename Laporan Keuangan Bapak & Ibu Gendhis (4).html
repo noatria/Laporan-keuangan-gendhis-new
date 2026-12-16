@@ -1,0 +1,4570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Keuangan Gendhis" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='96' cy='32' r='14' fill='%23f59e0b' opacity='0.9'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='800' fill='%23ffffff'%3EGF%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='96' cy='32' r='14' fill='%23f59e0b' opacity='0.9'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='800' fill='%23ffffff'%3EGF%3C/text%3E%3C/svg%3E" />
+  <title>Laporan Keuangan Bapak &amp; Ibu Gendhis</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-amber-50/50 to-emerald-50 text-slate-800 min-h-screen flex items-start justify-center p-3 sm:p-8">
+  <main class="w-full max-w-2xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-lg shadow-rose-100/60 border border-rose-100 p-5 sm:p-7 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3.5">
+      <div class="space-y-2.5 min-w-0 flex-1">
+        <div class="flex items-center gap-3">
+          <div class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-rose-400 via-pink-400 to-amber-400 p-2 shadow-sm shadow-rose-200 flex items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="36" rx="22" ry="17" fill="#FFF1F2"/>
+              <circle cx="24" cy="34" r="2.5" fill="#881337"/>
+              <circle cx="40" cy="34" r="2.5" fill="#881337"/>
+              <path d="M28 40C30 42.5 34 42.5 36 40" stroke="#881337" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="32" cy="37" rx="5" ry="3.5" fill="#FDA4AF"/>
+              <path d="M16 22C13 15 20 14 23 20" fill="#FFF1F2"/>
+              <path d="M48 22C51 15 44 14 41 20" fill="#FFF1F2"/>
+              <circle cx="32" cy="14" r="5" fill="#FBBF24"/>
+              <text x="32" y="16.5" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350F">Rp</text>
+            </svg>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-block whitespace-nowrap text-[11px] sm:text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">
+              🏡 Catatan Keluarga
+            </span>
+            <span id="streak-badge" class="inline-block whitespace-nowrap text-[11px] sm:text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full transition-transform duration-200">
+              🔥 0-Day Streak
+            </span>
+            <button
+              id="sound-toggle-btn"
+              type="button"
+              title="Aktifkan/matikan suara & getar interaktif"
+              class="inline-flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 px-2.5 py-0.5 rounded-full cursor-pointer transition-colors"
+            >
+              🔊 Suara: ON
+            </button>
+            <button
+              id="notif-toggle-btn"
+              type="button"
+              title="Aktifkan notifikasi konfirmasi & reminder di HP"
+              class="inline-flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 hover:bg-slate-200 px-2.5 py-0.5 rounded-full cursor-pointer transition-colors"
+            >
+              🔔 Notif HP: OFF
+            </button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Laporan Keuangan Bapak &amp; Ibu Gendhis</h1>
+          <p class="text-xs sm:text-sm text-slate-500 italic leading-relaxed">Catatan kecil untuk masa depan keluarga kita tercinta — melangkah bersama menuju berkah dan ketenangan finansial. 🌸</p>
+        </div>
+      </div>
+      <div class="w-full sm:w-auto bg-gradient-to-br from-rose-50 to-amber-50 border border-rose-200 rounded-2xl px-4 py-2.5 flex sm:block items-center justify-between sm:text-right shrink-0">
+        <div id="total-label" class="text-xs font-semibold text-rose-700">Total Spent</div>
+        <div id="total-amount" class="text-lg font-extrabold text-rose-600">Rp 0</div>
+      </div>
+    </header>
+
+    <!-- Balances Section -->
+    <section class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-3xl p-4 sm:p-5 space-y-4 shadow-md shadow-emerald-200/60">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold text-emerald-100 uppercase tracking-wider">✨ Total Net Balance</p>
+          <p id="net-balance" class="text-2xl font-bold text-white">Rp 0</p>
+          <p id="usd-rate-badge" class="text-[11px] text-emerald-100/90 mt-0.5">Kurs: 1 USD = Rp 16.000</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="toggle-hide-balances"
+            type="button"
+            class="rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white px-3 py-2 transition-colors cursor-pointer"
+          >
+            Show Balances
+          </button>
+          <button
+            id="toggle-edit-balances"
+            type="button"
+            class="rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white px-3 py-2 transition-colors cursor-pointer"
+          >
+            Edit Balances
+          </button>
+        </div>
+      </div>
+
+      <div id="accounts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+      <!-- Inline Edit Balances Panel -->
+      <form id="balances-form" class="hidden pt-3 border-t border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs text-slate-300">Update balances, currency (IDR/USD), or add an account:</p>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-200">
+            <span>1 USD =</span>
+            <input
+              id="usd-rate-input"
+              type="number"
+              min="1"
+              step="any"
+              class="w-20 rounded-md bg-slate-800 border border-slate-600 px-2 py-0.5 text-xs text-white text-right focus:border-emerald-400 focus:outline-none"
+            />
+            <span>IDR</span>
+            <button
+              id="refresh-usd-rate"
+              type="button"
+              class="rounded-md bg-white/15 hover:bg-white/25 px-2 py-0.5 text-[11px] font-semibold text-white cursor-pointer"
+              title="Ambil kurs USD/IDR realtime"
+            >
+              🔄 Live
+            </button>
+          </div>
+        </div>
+        <div id="balances-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <input
+            id="new-account-name"
+            type="text"
+            placeholder="New account (e.g., BCA, USD Savings)"
+            class="flex-1 min-w-[140px] rounded-lg bg-slate-800 border border-slate-600 px-2.5 py-1.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none"
+          />
+          <select
+            id="new-account-currency"
+            aria-label="New account currency"
+            class="rounded-lg bg-slate-800 border border-slate-600 px-2 py-1.5 text-xs text-white focus:border-emerald-400 focus:outline-none"
+          >
+            <option value="IDR">IDR</option>
+            <option value="USD">USD</option>
+          </select>
+          <input
+            id="new-account-balance"
+            type="number"
+            step="any"
+            placeholder="Starting balance"
+            class="w-28 rounded-lg bg-slate-800 border border-slate-600 px-2.5 py-1.5 text-xs text-white placeholder-slate-400 text-right focus:border-emerald-400 focus:outline-none"
+          />
+          <button
+            id="add-account-btn"
+            type="button"
+            class="rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+          >
+            + Add
+          </button>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            id="undo-account-delete-btn"
+            type="button"
+            class="hidden rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-1.5 cursor-pointer"
+          >
+            ↩️ Undo Delete
+          </button>
+          <button
+            id="cancel-balances"
+            type="button"
+            class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-3.5 py-1.5 transition-colors cursor-pointer"
+          >
+            Save Balances
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Quick Chat Logger -->
+    <section class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <label for="chat-input" class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+          💬 Quick Chat Log
+        </label>
+        <span class="text-[11px] text-emerald-700">Try: "coffee 25k idr from my debit card balance"</span>
+      </div>
+      <form id="chat-form" class="flex gap-2">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="e.g., lunch 45k from e-wallet"
+          class="flex-1 rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+        />
+        <button
+          type="submit"
+          class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2 transition-colors cursor-pointer shrink-0"
+        >
+          Send
+        </button>
+      </form>
+      <p id="chat-reply" class="hidden text-xs font-medium text-emerald-900 bg-white/80 border border-emerald-200 rounded-lg px-3 py-2"></p>
+    </section>
+
+    <!-- Monthly Spending Trend -->
+    <section id="trend-section" class="hidden pt-2 border-t border-slate-100 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-700">Monthly Spending Trend</h2>
+          <p id="trend-owner-summary" class="text-[11px] text-slate-500">Total (Bapak + Ibu): Rp 0</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 relative">
+          <select
+            id="trend-owner-filter"
+            aria-label="Filter monthly spending trend by account owner"
+            class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
+          >
+            <option value="merged">Merged (Bapak + Ibu) ▾</option>
+            <option value="bapak">Bapak Only</option>
+            <option value="ibu">Ibu Only (BCA Ibu)</option>
+            <option value="split">Split (Bapak vs Ibu)</option>
+          </select>
+          <div class="relative">
+            <button
+              id="trend-cat-dropdown-btn"
+              type="button"
+              aria-expanded="false"
+              class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 flex items-center gap-1 cursor-pointer"
+            >
+              <span id="trend-cat-btn-label">Categories (All)</span>
+              <span class="text-[10px] text-slate-500">▾</span>
+            </button>
+            <div
+              id="trend-cat-dropdown-panel"
+              class="hidden absolute right-0 mt-1.5 w-56 bg-white border border-slate-200 rounded-xl shadow-lg p-2.5 z-30 space-y-2"
+            >
+              <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                <button id="trend-cat-select-all" type="button" class="text-[11px] font-semibold text-emerald-700 hover:underline cursor-pointer">Select All</button>
+                <button id="trend-cat-clear-all" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:underline cursor-pointer">Unselect All</button>
+              </div>
+              <div id="trend-cat-checkboxes" class="space-y-1 max-h-48 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="relative h-60 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <canvas id="monthly-chart"></canvas>
+      </div>
+      <div id="trend-category-split" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </section>
+
+    <!-- Expense List -->
+    <section class="pt-2 border-t border-slate-100 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold text-slate-700">Your Expenses</h2>
+          <span id="expense-count" class="text-xs font-medium text-slate-400">0 items</span>
+          <button
+            id="undo-delete-btn"
+            type="button"
+            class="hidden rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-0.5 cursor-pointer transition-colors"
+          >
+            ↩️ Undo Hapus
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <select
+            id="category-filter"
+            aria-label="Filter expenses by category"
+            class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          >
+            <option value="All">All Categories</option>
+            <option value="Food & Drinks">Food &amp; Drinks</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills & Utilities">Bills &amp; Utilities</option>
+            <option value="Other">Other</option>
+          </select>
+          <button
+            id="export-csv"
+            type="button"
+            class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors cursor-pointer"
+          >
+            Export CSV
+          </button>
+          <button
+            id="export-pdf"
+            type="button"
+            class="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 text-xs font-semibold text-emerald-800 transition-colors cursor-pointer"
+          >
+            Export PDF
+          </button>
+          <button
+            id="backup-json"
+            type="button"
+            class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors cursor-pointer"
+          >
+            Backup
+          </button>
+          <label class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors cursor-pointer">
+            Restore
+            <input id="restore-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search expenses by name or account..."
+        aria-label="Search expenses"
+        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+      />
+
+      <p id="empty-state" class="text-sm text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+        Belum ada catatan nih 🌸 Yuk mulai catat pengeluaran pertama hari ini!
+      </p>
+
+      <ul id="expense-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></ul>
+    </section>
+    <!-- Spending Breakdown -->
+    <section id="breakdown-section" class="hidden pt-2 border-t border-slate-100 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold text-slate-700">Spending Breakdown</h2>
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs text-slate-500" aria-hidden="true">📅</span>
+          <select
+            id="breakdown-month-filter"
+            aria-label="Select month for spending breakdown"
+            class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
+          >
+            <option value="All">All Months</option>
+          </select>
+        </div>
+      </div>
+      <div id="breakdown-list" class="space-y-2"></div>
+    </section>
+
+    <!-- Recap Date Range & Sort Controls -->
+    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600">Recap Date Range &amp; Sort</span>
+        <div class="flex items-center gap-2">
+          <select
+            id="date-sort"
+            aria-label="Sort by date"
+            class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:border-emerald-500 focus:outline-none"
+          >
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+          <button
+            id="clear-date-range"
+            type="button"
+            class="hidden rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 cursor-pointer"
+          >
+            Reset Dates
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="recap-from-date" class="block text-[11px] font-medium text-slate-500 mb-0.5">From</label>
+          <input
+            id="recap-from-date"
+            type="date"
+            class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="recap-to-date" class="block text-[11px] font-medium text-slate-500 mb-0.5">To</label>
+          <input
+            id="recap-to-date"
+            type="date"
+            class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Monthly Budget Tracker -->
+    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly Budget per Kategori</span>
+          <p id="budget-summary" class="text-sm font-semibold text-slate-800">Rp 0 / Rp 0</p>
+        </div>
+        <button
+          id="toggle-edit-budget"
+          type="button"
+          class="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-medium text-slate-700 px-3 py-1.5 transition-colors cursor-pointer"
+        >
+          Set Budget
+        </button>
+      </div>
+      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="budget-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p id="budget-note" class="text-xs text-slate-500">0% of your monthly budget used.</p>
+        <p id="daily-allowance" class="text-xs font-medium text-emerald-700"></p>
+      </div>
+      <div id="category-budgets-list" class="space-y-2"></div>
+      <form id="budget-form" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200">
+        <select
+          id="budget-cat-select"
+          aria-label="Category for budget"
+          class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+        ></select>
+        <input
+          id="budget-input"
+          type="number"
+          min="1"
+          step="any"
+          placeholder="Limit bulanan (Rp)"
+          class="flex-1 min-w-[130px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+        >
+          Simpan
+        </button>
+      </form>
+    </section>
+
+    <!-- Family Goal / Impian Keluarga -->
+    <section class="bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200/80 rounded-2xl p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">🎯 Target Impian Keluarga</span>
+          <p id="goal-title-display" class="text-sm font-bold text-slate-900">Dana Pendidikan &amp; Liburan Gendhis</p>
+        </div>
+        <button
+          id="toggle-edit-goal"
+          type="button"
+          class="rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-xs font-medium text-amber-900 px-2.5 py-1 cursor-pointer"
+        >
+          Edit Target
+        </button>
+      </div>
+      <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden border border-amber-200/60">
+        <div id="goal-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <p id="goal-progress-text" class="text-xs text-slate-600">0% tercapai dari tabungan investasi (Bibit + Gotrade)</p>
+      <form id="goal-form" class="hidden flex flex-wrap items-center gap-2 pt-1">
+        <input
+          id="goal-name-input"
+          type="text"
+          placeholder="Nama target (e.g., Liburan Bali)"
+          class="flex-1 min-w-[140px] rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+        />
+        <input
+          id="goal-target-input"
+          type="number"
+          min="1"
+          step="any"
+          placeholder="Target (Rp)"
+          class="w-32 rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+        />
+        <button
+          type="submit"
+          class="rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+        >
+          Simpan
+        </button>
+      </form>
+    </section>
+
+    <!-- Toggle Button for Add & Update Sections -->
+    <div class="pt-3 border-t-2 border-dashed border-rose-200/80 space-y-3">
+      <button
+        id="toggle-add-update-btn"
+        type="button"
+        aria-expanded="false"
+        class="w-full rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-700 hover:via-teal-700 hover:to-cyan-700 text-white font-extrabold text-sm py-3.5 px-5 shadow-md shadow-emerald-200/70 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99]"
+      >
+        <span>✏️ Log Your Expenses &amp; Manage Settings</span>
+        <span id="toggle-add-update-chevron" class="text-xs opacity-90">▾</span>
+      </button>
+    </div>
+
+    <div id="add-update-container" class="hidden space-y-5">
+    <!-- Input Mode Tabs: Manual Entry vs. Upload Bill -->
+    <section class="space-y-4">
+      <div class="flex border-b border-slate-200 gap-4">
+        <button
+          id="tab-manual"
+          type="button"
+          class="pb-2.5 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 cursor-pointer"
+        >
+          Manual Entry
+        </button>
+        <button
+          id="tab-bill"
+          type="button"
+          class="pb-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer"
+        >
+          Upload Bill / Receipt
+        </button>
+        <button
+          id="tab-notif"
+          type="button"
+          class="pb-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer"
+        >
+          Paste Notification
+        </button>
+      </div>
+
+      <!-- Manual Expense Form -->
+      <form id="expense-form" class="space-y-3.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-medium text-slate-500 mr-1">Quick Tap:</span>
+          <button type="button" data-quick-name="Kopi" data-quick-cat="Food & Drinks" class="quick-preset rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">☕ Kopi</button>
+          <button type="button" data-quick-name="Makan" data-quick-cat="Food & Drinks" class="quick-preset rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">🍜 Makan</button>
+          <button type="button" data-quick-name="Transport" data-quick-cat="Transport" class="quick-preset rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">🚗 Transport</button>
+          <button type="button" data-quick-name="Belanja" data-quick-cat="Shopping" class="quick-preset rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">🛒 Belanja</button>
+          <button type="button" data-quick-name="Bensin" data-quick-cat="Transport" class="quick-preset rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">⛽ Bensin</button>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1">
+          <button
+            id="type-expense-btn"
+            type="button"
+            class="rounded-lg bg-white text-slate-900 shadow-xs px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer"
+          >
+            Expense (-)
+          </button>
+          <button
+            id="type-income-btn"
+            type="button"
+            class="rounded-lg text-slate-600 hover:text-slate-900 px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer"
+          >
+            Income / Top-Up (+)
+          </button>
+          <button
+            id="type-transfer-btn"
+            type="button"
+            class="rounded-lg text-slate-600 hover:text-slate-900 px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer"
+          >
+            Transfer (&#8644;)
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="expense-name" class="block text-sm font-medium text-slate-700 mb-1">
+              What did you buy?
+            </label>
+            <input
+              id="expense-name"
+              type="text"
+              placeholder="e.g., Iced coffee"
+              required
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+
+          <div>
+            <label id="amount-label" for="expense-amount" class="block text-sm font-medium text-slate-700 mb-1">
+              Amount (Rp)
+            </label>
+            <input
+              id="expense-amount"
+              type="number"
+              min="1"
+              step="any"
+              placeholder="e.g., 25000"
+              required
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div id="category-field-wrap">
+            <label for="expense-category" class="block text-sm font-medium text-slate-700 mb-1">
+              Category
+            </label>
+            <select
+              id="expense-category"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            >
+              <option value="Food & Drinks">Food &amp; Drinks</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills & Utilities">Bills &amp; Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+            <div id="custom-cat-wrap" class="hidden flex items-center gap-1.5 mt-1.5">
+              <input
+                id="custom-cat-input"
+                type="text"
+                placeholder="Nama kategori baru..."
+                class="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900"
+              />
+              <button
+                id="add-custom-cat-btn"
+                type="button"
+                class="rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1 cursor-pointer shrink-0"
+              >
+                + Tambah
+              </button>
+            </div>
+          </div>
+
+          <div id="to-account-wrap" class="hidden">
+            <label for="transfer-to-account" class="block text-sm font-medium text-slate-700 mb-1">
+              To Account
+            </label>
+            <select
+              id="transfer-to-account"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            ></select>
+          </div>
+
+          <div>
+            <label id="account-label" for="expense-account" class="block text-sm font-medium text-slate-700 mb-1">
+              Paid From
+            </label>
+            <select
+              id="expense-account"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            >
+              <option value="Debit Card">Debit Card</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="Cash">Cash</option>
+              <option value="Bibit">Bibit</option>
+              <option value="Gotrade">Gotrade</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="expense-date" class="block text-sm font-medium text-slate-700 mb-1">
+              Date
+            </label>
+            <input
+              id="expense-date"
+              type="date"
+              required
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+        </div>
+
+        <p id="form-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+        <button
+          id="submit-entry-btn"
+          type="submit"
+          class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-sm py-2.5 px-4 transition-colors cursor-pointer"
+        >
+          Add Expense
+        </button>
+      </form>
+
+      <!-- Paste Bank / E-Wallet Notification Panel -->
+      <div id="notif-panel" class="hidden space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="notif-input" class="text-xs font-medium text-slate-700">
+              Paste m-banking or e-wallet notification(s) (one per line):
+            </label>
+            <button
+              id="try-sample-notif"
+              type="button"
+              class="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold px-2.5 py-1 cursor-pointer transition-colors"
+            >
+              Try Sample Notifications
+            </button>
+          </div>
+          <textarea
+            id="notif-input"
+            rows="3"
+            placeholder="e.g.&#10;Pembayaran QRIS Rp 25.000 di Kopi Kenangan berhasil via GoPay&#10;Mutasi Kredit +Rp 500.000 masuk ke BCA"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          ></textarea>
+          <button
+            id="parse-notif-btn"
+            type="button"
+            class="w-full rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs py-2.5 px-4 transition-colors cursor-pointer"
+          >
+            Detect Transactions
+          </button>
+        </div>
+
+        <p id="notif-status" class="hidden text-xs font-medium text-slate-600 bg-slate-100 rounded-lg px-3 py-2"></p>
+
+        <div id="parsed-notif-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Detected Transactions</h3>
+          <ul id="parsed-notif-list" class="space-y-2"></ul>
+          <button
+            id="confirm-notif-items"
+            type="button"
+            class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2.5 px-4 transition-colors cursor-pointer"
+          >
+            Add Selected to Log
+          </button>
+        </div>
+        <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 text-[11px] text-sky-900 space-y-1">
+          <p class="font-bold">📱 Tips Auto-Deteksi Notif Bank/E-Wallet di Android:</p>
+          <p class="text-sky-800 leading-relaxed">
+            Chrome tidak diizinkan Android membaca notif aplikasi lain secara langsung, tetapi Anda bisa pakai <strong>MacroDroid</strong> (Android) dengan trigger <em>Notifikasi Masuk (BNI, BCA, GoPay, OVO, Dana)</em> lalu arahkan ke link <code class="bg-white/80 px-1 rounded">?notif=[not_text]</code> atau kirim ke Telegram Bot Anda agar langsung terdeteksi otomatis di sini.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bill / Receipt Upload Panel -->
+      <div id="bill-panel" class="hidden space-y-4">
+        <div class="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center space-y-2 bg-slate-50">
+          <p class="text-sm font-medium text-slate-700">Upload a receipt image (.png, .jpg) or text bill (.txt, .csv)</p>
+          <p class="text-xs text-slate-500">Reads line items and amounts automatically so you can log them in one click.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <label class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 cursor-pointer transition-colors">
+              Choose Bill File
+              <input id="bill-file" type="file" accept="image/*,.txt,.csv" class="hidden" />
+            </label>
+            <button
+              id="try-sample-bill"
+              type="button"
+              class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold px-3.5 py-2 cursor-pointer transition-colors"
+            >
+              Try Sample Receipt
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="bill-paste" class="block text-xs font-medium text-slate-600">
+            Or paste bill text directly:
+          </label>
+          <div class="flex gap-2">
+            <textarea
+              id="bill-paste"
+              rows="2"
+              placeholder="e.g.&#10;Iced Latte 28000&#10;Croissant 22000"
+              class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            ></textarea>
+            <button
+              id="parse-paste-btn"
+              type="button"
+              class="rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 self-end cursor-pointer transition-colors"
+            >
+              Read Text
+            </button>
+          </div>
+        </div>
+
+        <p id="bill-status" class="hidden text-xs font-medium text-slate-600 bg-slate-100 rounded-lg px-3 py-2"></p>
+
+        <!-- Parsed Items Preview -->
+        <div id="parsed-bill-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Detected Bill Items</h3>
+            <select
+              id="bill-account"
+              aria-label="Account for bill items"
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+            >
+              <option value="Debit Card">Pay from: Debit Card</option>
+              <option value="Credit Card">Pay from: Credit Card</option>
+              <option value="E-Wallet">Pay from: E-Wallet</option>
+              <option value="Cash">Pay from: Cash</option>
+              <option value="Bibit">Pay from: Bibit</option>
+              <option value="Gotrade">Pay from: Gotrade</option>
+            </select>
+          </div>
+          <ul id="parsed-bill-list" class="space-y-2"></ul>
+          <button
+            id="confirm-bill-items"
+            type="button"
+            class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2.5 px-4 transition-colors cursor-pointer"
+          >
+            Add Selected Items to Expense Log
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auto Subscriptions Tracker -->
+    <section class="bg-indigo-50/60 border border-indigo-200 rounded-2xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-800">🔁 Langganan Otomatis (Subscriptions)</span>
+          <p id="subs-status" class="text-[11px] text-indigo-700">Netflix, Spotify, WiFi, dll—tercatat otomatis setiap bulan.</p>
+        </div>
+        <button
+          id="toggle-subs"
+          type="button"
+          class="rounded-lg border border-indigo-300 bg-white hover:bg-indigo-100 text-xs font-medium text-indigo-800 px-3 py-1.5 cursor-pointer"
+        >
+          Kelola
+        </button>
+      </div>
+      <div id="subs-panel" class="hidden pt-2 border-t border-indigo-200/70 space-y-3">
+        <form id="subs-form" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <input
+            id="sub-name"
+            type="text"
+            placeholder="Nama (e.g., Netflix)"
+            required
+            class="col-span-2 sm:col-span-1 rounded-lg border border-indigo-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+          />
+          <input
+            id="sub-amount"
+            type="number"
+            min="1"
+            step="any"
+            placeholder="Nominal"
+            required
+            class="rounded-lg border border-indigo-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+          />
+          <select
+            id="sub-account"
+            aria-label="Subscription account"
+            class="rounded-lg border border-indigo-300 bg-white px-2 py-1.5 text-xs text-slate-900"
+          ></select>
+          <select
+            id="sub-day"
+            aria-label="Tanggal pembayaran tiap bulan"
+            title="Tanggal pembayaran tiap bulan (1-31)"
+            class="rounded-lg border border-indigo-300 bg-white px-2 py-1.5 text-xs text-slate-900"
+          ></select>
+          <button
+            type="submit"
+            class="col-span-2 sm:col-span-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+          >
+            + Tambah
+          </button>
+        </form>
+        <ul id="subs-list" class="space-y-1.5"></ul>
+      </div>
+    </section>
+
+    <!-- Investments / Portfolio Tracker -->
+    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-600">Portfolio Tracker (Bibit &amp; Gotrade)</span>
+          <p id="portfolio-summary" class="text-xs text-slate-500">Track US stock shares for Gotrade and market gain/loss for Bibit.</p>
+        </div>
+        <button
+          id="toggle-portfolio"
+          type="button"
+          class="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-medium text-slate-700 px-3 py-1.5 transition-colors cursor-pointer"
+        >
+          Manage Portfolio
+        </button>
+      </div>
+
+      <div id="portfolio-panel" class="hidden pt-2 border-t border-slate-200 space-y-4">
+        <!-- Gotrade US Stocks -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold text-slate-800">Gotrade US Stocks (USD)</h3>
+            <span id="gotrade-total-label" class="text-xs font-bold text-emerald-700">$0.00</span>
+          </div>
+          <form id="stock-form" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input
+              id="stock-ticker"
+              type="text"
+              placeholder="Ticker (e.g., AAPL)"
+              required
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 uppercase"
+            />
+            <input
+              id="stock-shares"
+              type="number"
+              min="0.0001"
+              step="any"
+              placeholder="Shares (e.g., 1.5)"
+              required
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+            <input
+              id="stock-price"
+              type="number"
+              min="0.01"
+              step="any"
+              placeholder="Price ($)"
+              required
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+            <button
+              type="submit"
+              class="rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+            >
+              + Add Stock
+            </button>
+          </form>
+          <ul id="holdings-list" class="space-y-1.5"></ul>
+        </div>
+
+        <!-- Bibit Obligasi Holdings -->
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold text-slate-800">Bibit Obligasi (IDR)</h3>
+            <span id="bibit-current-label" class="text-xs font-bold text-emerald-700">Rp 0</span>
+          </div>
+          <form id="bibit-bond-form" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input
+              id="bond-name"
+              type="text"
+              placeholder="Fund (e.g., Danamas Stabil)"
+              required
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+            <input
+              id="bond-principal"
+              type="number"
+              min="0.0001"
+              step="any"
+              placeholder="Units (or 1)"
+              required
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+            <input
+              id="bond-price"
+              type="number"
+              min="1"
+              step="any"
+              placeholder="NAB / Price (Rp)"
+              required
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+            <button
+              type="submit"
+              class="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+            >
+              + Add Fund
+            </button>
+          </form>
+          <ul id="bibit-holdings-list" class="space-y-1.5"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Standalone Tabungan Emas Fisik -->
+    <section class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">🥇 Tabungan Emas Fisik (Antam)</span>
+          <p class="text-[11px] text-amber-700">Terpisah dari saham—nilai emas fisik dihitung otomatis dari berat (gram).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="gold-total-label" class="text-xs font-bold text-amber-800">Rp 0</span>
+          <button
+            id="toggle-gold"
+            type="button"
+            class="rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-medium text-amber-900 px-2.5 py-1 cursor-pointer"
+          >
+            Atur Emas
+          </button>
+        </div>
+      </div>
+
+      <div id="gold-panel" class="hidden pt-2 border-t border-amber-200/70 space-y-2.5">
+        <form id="gold-form" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div>
+            <label for="gold-grams" class="block text-[11px] font-medium text-slate-600 mb-0.5">Berat (gram)</label>
+            <input
+              id="gold-grams"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="e.g., 5.5"
+              class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+          </div>
+          <div>
+            <label for="gold-price-gram" class="block text-[11px] font-medium text-slate-600 mb-0.5">Harga / gram (Rp)</label>
+            <input
+              id="gold-price-gram"
+              type="number"
+              min="1"
+              step="any"
+              placeholder="e.g., 1500000"
+              class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            />
+          </div>
+          <div class="col-span-2 sm:col-span-1 flex items-end gap-1.5">
+            <button
+              type="submit"
+              class="flex-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+            >
+              Simpan
+            </button>
+            <button
+              id="fetch-gold-price"
+              type="button"
+              class="rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-800 font-semibold text-xs px-2.5 py-1.5 cursor-pointer"
+              title="Ambil harga emas terbaru"
+            >
+              🔄 Live
+            </button>
+          </div>
+        </form>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="flex items-center gap-1.5 text-[11px] text-slate-600">
+            Mode Live:
+            <select
+              id="gold-price-mode"
+              class="rounded-md border border-amber-300 bg-white px-2 py-0.5 text-[11px] text-slate-800"
+            >
+              <option value="spot">Spot Dunia / Buyback (0%)</option>
+              <option value="antam">Estimasi Antam (+8%)</option>
+            </select>
+          </label>
+        </div>
+        <p id="gold-status" class="text-[11px] text-slate-600"></p>
+      </div>
+    </section>
+
+    <!-- Cloud Sync (Google Sheets) -->
+    <section class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-800">☁️ Google Sheets Cloud Sync</span>
+          <p id="sync-status" class="text-[11px] text-sky-700">Not connected yet. Paste your Apps Script URL to sync across devices.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <label class="flex items-center gap-1 text-[11px] font-medium text-sky-800 mr-1 cursor-pointer">
+            <input id="auto-sync-toggle" type="checkbox" checked class="rounded border-sky-300 text-sky-600" />
+            Auto-Sync
+          </label>
+          <button
+            id="sync-pull-btn"
+            type="button"
+            class="rounded-lg border border-sky-300 bg-white hover:bg-sky-100 disabled:opacity-40 px-2.5 py-1 text-xs font-semibold text-sky-800 transition-colors cursor-pointer"
+          >
+            Pull
+          </button>
+          <button
+            id="sync-push-btn"
+            type="button"
+            class="rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-40 px-2.5 py-1 text-xs font-semibold text-white transition-colors cursor-pointer"
+          >
+            Push
+          </button>
+          <button
+            id="copy-sync-link"
+            type="button"
+            class="hidden rounded-lg border border-sky-300 bg-white hover:bg-sky-100 px-2.5 py-1 text-xs font-medium text-sky-800 transition-colors cursor-pointer"
+          >
+            Copy Link
+          </button>
+          <button
+            id="toggle-sync-setup"
+            type="button"
+            class="rounded-lg border border-sky-300 bg-white hover:bg-sky-100 px-2.5 py-1 text-xs font-medium text-sky-800 transition-colors cursor-pointer"
+          >
+            Setup
+          </button>
+        </div>
+      </div>
+
+      <form id="sync-setup-form" class="hidden flex flex-wrap items-center gap-2 pt-1">
+        <input
+          id="sync-url-input"
+          type="url"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          class="flex-1 min-w-[200px] rounded-lg border border-sky-300 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer"
+        >
+          Save URL
+        </button>
+      </form>
+    </section>
+
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'expense_logger_items_v1';
+    const ACCOUNTS_KEY = 'expense_logger_accounts_v1';
+    const BUDGET_KEY = 'expense_logger_budget_v1';
+    const SYNC_URL_KEY = 'expense_logger_sync_url_v1';
+    const CURRENCIES_KEY = 'expense_logger_currencies_v1';
+    const USD_RATE_KEY = 'expense_logger_usd_rate_v1';
+    const HOLDINGS_KEY = 'expense_logger_holdings_v1';
+    const BIBIT_HOLDINGS_KEY = 'expense_logger_bibit_v1';
+    const GOLD_KEY = 'expense_logger_gold_v1';
+    const FAMILY_GOAL_KEY = 'expense_logger_goal_v1';
+    const CAT_BUDGETS_KEY = 'expense_logger_cat_budgets_v1';
+    const SUBS_KEY = 'expense_logger_subs_v1';
+    const CUSTOM_CATS_KEY = 'expense_logger_custom_cats_v1';
+
+    const DEFAULT_ACCOUNTS = {
+      'Debit Card': 5000000,
+      'Credit Card': 0,
+      'E-Wallet': 500000,
+      'Cash': 300000,
+      'Bibit': 5000000,
+      'Gotrade': 300,
+      'Emas Fisik': 0
+    };
+
+    const DEFAULT_CURRENCIES = {
+      'Debit Card': 'IDR',
+      'Credit Card': 'IDR',
+      'E-Wallet': 'IDR',
+      'Cash': 'IDR',
+      'Bibit': 'IDR',
+      'Gotrade': 'USD',
+      'Emas Fisik': 'IDR'
+    };
+
+    function loadExpenses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveExpenses() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+      } catch (e) {}
+    }
+
+    function loadAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') {
+          const merged = { ...DEFAULT_ACCOUNTS, ...parsed };
+          delete merged['Shares'];
+          return merged;
+        }
+      } catch (e) {}
+      return { ...DEFAULT_ACCOUNTS };
+    }
+
+    function saveAccounts() {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      } catch (e) {}
+    }
+
+    function loadBudget() {
+      try {
+        const val = parseFloat(localStorage.getItem(BUDGET_KEY));
+        return !isNaN(val) && val > 0 ? val : 3000000;
+      } catch (e) {
+        return 3000000;
+      }
+    }
+
+    function saveBudget(val) {
+      try {
+        localStorage.setItem(BUDGET_KEY, String(val));
+      } catch (e) {}
+    }
+
+    function loadCurrencies() {
+      try {
+        const raw = localStorage.getItem(CURRENCIES_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') {
+          return { ...DEFAULT_CURRENCIES, ...parsed };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_CURRENCIES };
+    }
+
+    function saveCurrencies() {
+      try {
+        localStorage.setItem(CURRENCIES_KEY, JSON.stringify(accountCurrencies));
+      } catch (e) {}
+    }
+
+    function loadUsdRate() {
+      try {
+        const val = parseFloat(localStorage.getItem(USD_RATE_KEY));
+        return !isNaN(val) && val > 0 ? val : 16000;
+      } catch (e) {
+        return 16000;
+      }
+    }
+
+    function saveUsdRate(rate) {
+      try {
+        localStorage.setItem(USD_RATE_KEY, String(rate));
+      } catch (e) {}
+    }
+
+    let expenses = loadExpenses();
+    let accounts = loadAccounts();
+    let accountCurrencies = loadCurrencies();
+    function loadHoldings() {
+      try {
+        const raw = localStorage.getItem(HOLDINGS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHoldings() {
+      try {
+        localStorage.setItem(HOLDINGS_KEY, JSON.stringify(holdings));
+      } catch (e) {}
+    }
+
+    let usdRate = loadUsdRate();
+    function loadBibitHoldings() {
+      try {
+        const raw = localStorage.getItem(BIBIT_HOLDINGS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBibitHoldings() {
+      try {
+        localStorage.setItem(BIBIT_HOLDINGS_KEY, JSON.stringify(bibitHoldings));
+      } catch (e) {}
+    }
+
+    let holdings = loadHoldings();
+    function loadFamilyGoal() {
+      try {
+        const raw = localStorage.getItem(FAMILY_GOAL_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.name && parsed.target > 0) return parsed;
+      } catch (e) {}
+      return { name: 'Dana Pendidikan & Liburan Gendhis', target: 50000000 };
+    }
+
+    function saveFamilyGoal() {
+      try {
+        localStorage.setItem(FAMILY_GOAL_KEY, JSON.stringify(familyGoal));
+      } catch (e) {}
+    }
+
+    function loadGoldHolding() {
+      try {
+        const raw = localStorage.getItem(GOLD_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') {
+          return {
+            grams: Number(parsed.grams) || 0,
+            pricePerGram: Number(parsed.pricePerGram) || 1500000,
+            priceMode: parsed.priceMode || 'spot'
+          };
+        }
+      } catch (e) {}
+      return { grams: 0, pricePerGram: 1500000, priceMode: 'spot' };
+    }
+
+    function saveGoldHolding() {
+      try {
+        localStorage.setItem(GOLD_KEY, JSON.stringify(goldHolding));
+      } catch (e) {}
+    }
+
+    let bibitHoldings = loadBibitHoldings();
+    function loadCategoryBudgets() {
+      try {
+        const raw = localStorage.getItem(CAT_BUDGETS_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') return parsed;
+      } catch (e) {}
+      return { 'Food & Drinks': 1500000, 'Transport': 500000, 'Shopping': 750000 };
+    }
+
+    function saveCategoryBudgets() {
+      try {
+        localStorage.setItem(CAT_BUDGETS_KEY, JSON.stringify(categoryBudgets));
+      } catch (e) {}
+    }
+
+    function loadSubscriptions() {
+      try {
+        const raw = localStorage.getItem(SUBS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubscriptions() {
+      try {
+        localStorage.setItem(SUBS_KEY, JSON.stringify(subscriptions));
+      } catch (e) {}
+    }
+
+    function loadCustomCategories() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_CATS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomCategories() {
+      try {
+        localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories));
+      } catch (e) {}
+    }
+
+    let goldHolding = loadGoldHolding();
+    let familyGoal = loadFamilyGoal();
+    let categoryBudgets = loadCategoryBudgets();
+    let subscriptions = loadSubscriptions();
+    let customCategories = loadCustomCategories();
+    const DEFAULT_SYNC_URL = '';
+
+    function loadSyncUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromParam = params.get('sync');
+        if (fromParam) {
+          localStorage.setItem(SYNC_URL_KEY, fromParam);
+          return fromParam;
+        }
+        return localStorage.getItem(SYNC_URL_KEY) || DEFAULT_SYNC_URL;
+      } catch (e) {
+        return DEFAULT_SYNC_URL;
+      }
+    }
+
+    function saveSyncUrl(url) {
+      try {
+        localStorage.setItem(SYNC_URL_KEY, url);
+      } catch (e) {}
+    }
+
+    let monthlyBudget = loadBudget();
+    let syncUrl = loadSyncUrl();
+    let isSyncing = false;
+    let lastCloudSnapshot = '';
+    let entryType = 'expense';
+    let balancesHidden = true;
+    let editingId = null;
+    let pendingBillItems = [];
+    let pendingNotifItems = [];
+    let monthlyChartInstance = null;
+
+    // DOM Elements
+    const form = document.getElementById('expense-form');
+    const nameInput = document.getElementById('expense-name');
+    const amountInput = document.getElementById('expense-amount');
+    const amountLabel = document.getElementById('amount-label');
+    const categoryInput = document.getElementById('expense-category');
+    const accountInput = document.getElementById('expense-account');
+    const accountLabel = document.getElementById('account-label');
+    const typeExpenseBtn = document.getElementById('type-expense-btn');
+    const typeIncomeBtn = document.getElementById('type-income-btn');
+    const typeTransferBtn = document.getElementById('type-transfer-btn');
+    const categoryFieldWrap = document.getElementById('category-field-wrap');
+    const toAccountWrap = document.getElementById('to-account-wrap');
+    const toAccountInput = document.getElementById('transfer-to-account');
+    const submitEntryBtn = document.getElementById('submit-entry-btn');
+    const dateInput = document.getElementById('expense-date');
+    const errorEl = document.getElementById('form-error');
+
+    const totalEl = document.getElementById('total-amount');
+    const totalLabelEl = document.getElementById('total-label');
+    const listEl = document.getElementById('expense-list');
+    const emptyStateEl = document.getElementById('empty-state');
+    const countEl = document.getElementById('expense-count');
+    const filterInput = document.getElementById('category-filter');
+    const searchInput = document.getElementById('search-input');
+    const recapFromInput = document.getElementById('recap-from-date');
+    const recapToInput = document.getElementById('recap-to-date');
+    const dateSortSelect = document.getElementById('date-sort');
+    const clearDateRangeBtn = document.getElementById('clear-date-range');
+    const exportBtn = document.getElementById('export-csv');
+    const backupJsonBtn = document.getElementById('backup-json');
+    const restoreJsonInput = document.getElementById('restore-json');
+    const breakdownSection = document.getElementById('breakdown-section');
+    const breakdownList = document.getElementById('breakdown-list');
+
+    const netBalanceEl = document.getElementById('net-balance');
+    const accountsGrid = document.getElementById('accounts-grid');
+    const toggleHideBalancesBtn = document.getElementById('toggle-hide-balances');
+    const toggleEditBalancesBtn = document.getElementById('toggle-edit-balances');
+    const balancesForm = document.getElementById('balances-form');
+    const balancesInputs = document.getElementById('balances-inputs');
+    const usdRateInput = document.getElementById('usd-rate-input');
+    const usdRateBadge = document.getElementById('usd-rate-badge');
+    const refreshUsdRateBtn = document.getElementById('refresh-usd-rate');
+    const newAccountNameInput = document.getElementById('new-account-name');
+    const newAccountCurrencySelect = document.getElementById('new-account-currency');
+    const newAccountBalInput = document.getElementById('new-account-balance');
+    const addAccountBtn = document.getElementById('add-account-btn');
+    const cancelBalancesBtn = document.getElementById('cancel-balances');
+    const toggleAddUpdateBtn = document.getElementById('toggle-add-update-btn');
+    const toggleAddUpdateChevron = document.getElementById('toggle-add-update-chevron');
+    const addUpdateContainer = document.getElementById('add-update-container');
+    const trendSection = document.getElementById('trend-section');
+    const breakdownMonthFilter = document.getElementById('breakdown-month-filter');
+    const exportPdfBtn = document.getElementById('export-pdf');
+    const undoAccountDeleteBtn = document.getElementById('undo-account-delete-btn');
+    const monthlyChartCanvas = document.getElementById('monthly-chart');
+    const trendOwnerFilter = document.getElementById('trend-owner-filter');
+    const trendCatDropdownBtn = document.getElementById('trend-cat-dropdown-btn');
+    const trendCatBtnLabel = document.getElementById('trend-cat-btn-label');
+    const trendCatDropdownPanel = document.getElementById('trend-cat-dropdown-panel');
+    const trendCatCheckboxes = document.getElementById('trend-cat-checkboxes');
+    const trendCatSelectAllBtn = document.getElementById('trend-cat-select-all');
+    const trendCatClearAllBtn = document.getElementById('trend-cat-clear-all');
+    const trendOwnerSummary = document.getElementById('trend-owner-summary');
+    const trendCategorySplit = document.getElementById('trend-category-split');
+    let selectedTrendCategories = null; // null = all categories selected
+    const syncStatusEl = document.getElementById('sync-status');
+    const autoSyncToggle = document.getElementById('auto-sync-toggle');
+    const syncPullBtn = document.getElementById('sync-pull-btn');
+    const syncPushBtn = document.getElementById('sync-push-btn');
+    const copySyncLinkBtn = document.getElementById('copy-sync-link');
+    const toggleSyncSetupBtn = document.getElementById('toggle-sync-setup');
+    const syncSetupForm = document.getElementById('sync-setup-form');
+    const syncUrlInput = document.getElementById('sync-url-input');
+    const togglePortfolioBtn = document.getElementById('toggle-portfolio');
+    const portfolioPanel = document.getElementById('portfolio-panel');
+    const stockForm = document.getElementById('stock-form');
+    const stockTickerInput = document.getElementById('stock-ticker');
+    const stockSharesInput = document.getElementById('stock-shares');
+    const stockPriceInput = document.getElementById('stock-price');
+    const holdingsListEl = document.getElementById('holdings-list');
+    const gotradeTotalLabel = document.getElementById('gotrade-total-label');
+    const bibitCurrentLabel = document.getElementById('bibit-current-label');
+    const bibitBondForm = document.getElementById('bibit-bond-form');
+    const bondNameInput = document.getElementById('bond-name');
+    const bondPrincipalInput = document.getElementById('bond-principal');
+    const bondPriceInput = document.getElementById('bond-price');
+    const bibitHoldingsListEl = document.getElementById('bibit-holdings-list');
+    const goldTotalLabel = document.getElementById('gold-total-label');
+    const goldForm = document.getElementById('gold-form');
+    const goldGramsInput = document.getElementById('gold-grams');
+    const goldPriceGramInput = document.getElementById('gold-price-gram');
+    const fetchGoldPriceBtn = document.getElementById('fetch-gold-price');
+    const goldPriceModeSelect = document.getElementById('gold-price-mode');
+    const goldStatusEl = document.getElementById('gold-status');
+    const toggleGoldBtn = document.getElementById('toggle-gold');
+    const goldPanel = document.getElementById('gold-panel');
+    const toggleEditBudgetBtn = document.getElementById('toggle-edit-budget');
+    const budgetForm = document.getElementById('budget-form');
+    const budgetCatSelect = document.getElementById('budget-cat-select');
+    const budgetInput = document.getElementById('budget-input');
+    const budgetSummaryEl = document.getElementById('budget-summary');
+    const budgetBarEl = document.getElementById('budget-bar');
+    const budgetNoteEl = document.getElementById('budget-note');
+    const categoryBudgetsListEl = document.getElementById('category-budgets-list');
+    const toggleSubsBtn = document.getElementById('toggle-subs');
+    const subsPanel = document.getElementById('subs-panel');
+    const subsForm = document.getElementById('subs-form');
+    const subNameInput = document.getElementById('sub-name');
+    const subAmountInput = document.getElementById('sub-amount');
+    const subAccountSelect = document.getElementById('sub-account');
+    const subDayInput = document.getElementById('sub-day');
+    const subsListEl = document.getElementById('subs-list');
+    const subsStatusEl = document.getElementById('subs-status');
+    const customCatWrap = document.getElementById('custom-cat-wrap');
+    const customCatInput = document.getElementById('custom-cat-input');
+    const addCustomCatBtn = document.getElementById('add-custom-cat-btn');
+    const dailyAllowanceEl = document.getElementById('daily-allowance');
+    const streakBadgeEl = document.getElementById('streak-badge');
+    const soundToggleBtn = document.getElementById('sound-toggle-btn');
+    const SOUND_KEY = 'gendhis_sound_enabled_v1';
+    let soundEnabled = true;
+    try {
+      const savedSound = localStorage.getItem(SOUND_KEY);
+      if (savedSound !== null) soundEnabled = savedSound === 'true';
+    } catch (e) {}
+    let audioCtx = null;
+
+    function updateSoundToggleUI() {
+      if (!soundToggleBtn) return;
+      if (soundEnabled) {
+        soundToggleBtn.textContent = '🔊 Suara: ON';
+        soundToggleBtn.className = 'inline-flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 px-2.5 py-0.5 rounded-full cursor-pointer transition-colors';
+      } else {
+        soundToggleBtn.textContent = '🔇 Suara: OFF';
+        soundToggleBtn.className = 'inline-flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 hover:bg-slate-200 px-2.5 py-0.5 rounded-full cursor-pointer transition-colors';
+      }
+    }
+
+    function playChimeNote(ctx, freq, startDelay, duration, waveType = 'triangle', peakGain = 0.16) {
+      const now = ctx.currentTime + startDelay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = waveType;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playFeedback(kind = 'expense', isFirstToday = false) {
+      if (!soundEnabled) return;
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          if (kind === 'income') {
+            navigator.vibrate([25, 35, 55]);
+          } else if (kind === 'transfer') {
+            navigator.vibrate([15, 25, 15]);
+          } else {
+            navigator.vibrate(25);
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+
+        if (kind === 'income') {
+          // Duolingo-inspired bright ascending fanfare (C5 -> E5 -> G5 -> C6)
+          playChimeNote(audioCtx, 523.25, 0.00, 0.14, 'triangle', 0.16);
+          playChimeNote(audioCtx, 659.25, 0.07, 0.14, 'triangle', 0.17);
+          playChimeNote(audioCtx, 783.99, 0.14, 0.16, 'triangle', 0.18);
+          playChimeNote(audioCtx, 1046.50, 0.21, 0.34, 'sine', 0.20);
+        } else if (kind === 'transfer') {
+          // Smooth two-tone chime (D5 -> A5)
+          playChimeNote(audioCtx, 587.33, 0.00, 0.13, 'sine', 0.15);
+          playChimeNote(audioCtx, 880.00, 0.09, 0.22, 'triangle', 0.15);
+        } else {
+          // Crisp bubbly Duolingo-style "ding!" (E5 -> A5)
+          playChimeNote(audioCtx, 659.25, 0.00, 0.11, 'triangle', 0.16);
+          playChimeNote(audioCtx, 880.00, 0.07, 0.22, 'sine', 0.18);
+          if (isFirstToday) {
+            playChimeNote(audioCtx, 1318.51, 0.15, 0.28, 'sine', 0.14);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function showInteractiveToast(message, tone = 'emerald') {
+      let toast = document.getElementById('interactive-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'interactive-toast';
+        toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full shadow-lg text-xs font-bold text-white pointer-events-none transition-all duration-300 opacity-0 translate-y-2';
+        document.body.appendChild(toast);
+      }
+      const bgClass = tone === 'income'
+        ? 'bg-emerald-600'
+        : (tone === 'transfer' ? 'bg-sky-600' : 'bg-rose-600');
+      toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full shadow-lg text-xs font-bold text-white pointer-events-none transition-all duration-300 ${bgClass}`;
+      toast.textContent = message;
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    if (soundToggleBtn) {
+      updateSoundToggleUI();
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(SOUND_KEY, String(soundEnabled)); } catch (e) {}
+        updateSoundToggleUI();
+        if (soundEnabled) {
+          playFeedback('expense', false);
+          showInteractiveToast('🔊 Suara & getar aktif!', 'income');
+        }
+      });
+    }
+
+    const notifToggleBtn = document.getElementById('notif-toggle-btn');
+    const NOTIF_KEY = 'gendhis_notif_enabled_v1';
+    const LAST_REMIND_KEY = 'gendhis_last_remind_date_v1';
+    let notifEnabled = false;
+    try {
+      notifEnabled = localStorage.getItem(NOTIF_KEY) === 'true' && typeof Notification !== 'undefined' && Notification.permission === 'granted';
+    } catch (e) {}
+
+    function updateNotifToggleUI() {
+      if (!notifToggleBtn) return;
+      if (notifEnabled && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        notifToggleBtn.textContent = '🔔 Notif HP: ON';
+        notifToggleBtn.className = 'inline-flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 px-2.5 py-0.5 rounded-full cursor-pointer transition-colors';
+      } else {
+        notifToggleBtn.textContent = '🔔 Notif HP: OFF';
+        notifToggleBtn.className = 'inline-flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 hover:bg-slate-200 px-2.5 py-0.5 rounded-full cursor-pointer transition-colors';
+      }
+    }
+
+    function sendPhoneNotification(title, body) {
+      if (!notifEnabled || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      try {
+        new Notification(title, {
+          body,
+          tag: 'gendhis-finance-notif'
+        });
+      } catch (e) {}
+    }
+
+    function checkDailyReminderNotification() {
+      if (!notifEnabled || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      const now = new Date();
+      if (now.getHours() < 12) return;
+      const todayStr = getTodayString();
+      try {
+        if (localStorage.getItem(LAST_REMIND_KEY) === todayStr) return;
+        const hasToday = expenses.some((item) => item.date === todayStr);
+        if (!hasToday) {
+          localStorage.setItem(LAST_REMIND_KEY, todayStr);
+          sendPhoneNotification(
+            '📝 Pengingat Keuangan Gendhis',
+            'Belum ada catatan transaksi hari ini. Yuk luangkan 10 detik untuk catat pengeluaran hari ini!'
+          );
+        }
+      } catch (e) {}
+    }
+
+    if (notifToggleBtn) {
+      updateNotifToggleUI();
+      notifToggleBtn.addEventListener('click', async () => {
+        if (typeof Notification === 'undefined') {
+          showInteractiveToast('Browser ini belum mendukung notifikasi HP.', 'expense');
+          return;
+        }
+        if (notifEnabled) {
+          notifEnabled = false;
+          try { localStorage.setItem(NOTIF_KEY, 'false'); } catch (e) {}
+          updateNotifToggleUI();
+          showInteractiveToast('🔕 Notifikasi HP dimatikan', 'transfer');
+          return;
+        }
+        let perm = Notification.permission;
+        if (perm !== 'granted') {
+          try {
+            perm = await Notification.requestPermission();
+          } catch (e) {}
+        }
+        if (perm === 'granted') {
+          notifEnabled = true;
+          try { localStorage.setItem(NOTIF_KEY, 'true'); } catch (e) {}
+          updateNotifToggleUI();
+          sendPhoneNotification('🔔 Notifikasi Gendhis Aktif!', 'Setiap catatan baru & pengingat harian akan muncul di HP.');
+          showInteractiveToast('🔔 Notifikasi HP aktif!', 'income');
+        } else {
+          notifEnabled = false;
+          updateNotifToggleUI();
+          showInteractiveToast('Izin notifikasi ditolak di pengaturan browser.', 'expense');
+        }
+      });
+    }
+    const goalTitleDisplay = document.getElementById('goal-title-display');
+    const toggleEditGoalBtn = document.getElementById('toggle-edit-goal');
+    const goalBarEl = document.getElementById('goal-bar');
+    const goalProgressText = document.getElementById('goal-progress-text');
+    const goalForm = document.getElementById('goal-form');
+    const goalNameInput = document.getElementById('goal-name-input');
+    const goalTargetInput = document.getElementById('goal-target-input');
+
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatReply = document.getElementById('chat-reply');
+
+    const tabManual = document.getElementById('tab-manual');
+    const tabBill = document.getElementById('tab-bill');
+    const tabNotif = document.getElementById('tab-notif');
+    const billPanel = document.getElementById('bill-panel');
+    const notifPanel = document.getElementById('notif-panel');
+    const notifInput = document.getElementById('notif-input');
+    const trySampleNotifBtn = document.getElementById('try-sample-notif');
+    const parseNotifBtn = document.getElementById('parse-notif-btn');
+    const notifStatus = document.getElementById('notif-status');
+    const parsedNotifBox = document.getElementById('parsed-notif-box');
+    const parsedNotifList = document.getElementById('parsed-notif-list');
+    const confirmNotifBtn = document.getElementById('confirm-notif-items');
+    const billFileInput = document.getElementById('bill-file');
+    const trySampleBillBtn = document.getElementById('try-sample-bill');
+    const billPaste = document.getElementById('bill-paste');
+    const parsePasteBtn = document.getElementById('parse-paste-btn');
+    const billStatus = document.getElementById('bill-status');
+    const parsedBillBox = document.getElementById('parsed-bill-box');
+    const parsedBillList = document.getElementById('parsed-bill-list');
+    const billAccountSelect = document.getElementById('bill-account');
+    const confirmBillBtn = document.getElementById('confirm-bill-items');
+
+    const BASE_EXPENSE_CATEGORIES = [
+      'Food & Drinks',
+      'Transport',
+      'Shopping',
+      'Bills & Utilities'
+    ];
+
+    function getAllExpenseCategories() {
+      return [...BASE_EXPENSE_CATEGORIES, ...customCategories, 'Other'];
+    }
+
+    function syncCategorySelects() {
+      const cats = getAllExpenseCategories();
+      const curForm = categoryInput.value;
+      const curFilter = filterInput.value;
+      const curBudget = budgetCatSelect.value;
+
+      categoryInput.innerHTML = '';
+      filterInput.innerHTML = '<option value="All">All Categories</option>';
+      budgetCatSelect.innerHTML = '';
+
+      cats.forEach((c) => {
+        const o1 = document.createElement('option');
+        o1.value = c;
+        o1.textContent = c;
+        categoryInput.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = c;
+        o2.textContent = c;
+        filterInput.appendChild(o2);
+
+        const o3 = document.createElement('option');
+        o3.value = c;
+        o3.textContent = c;
+        budgetCatSelect.appendChild(o3);
+      });
+
+      if (cats.includes(curForm)) categoryInput.value = curForm;
+      if (cats.includes(curFilter)) filterInput.value = curFilter;
+      if (cats.includes(curBudget)) budgetCatSelect.value = curBudget;
+      renderTrendCategoryCheckboxes(cats);
+      customCatWrap.classList.toggle('hidden', categoryInput.value !== 'Other');
+    }
+
+    const categoryColors = {
+      'Food & Drinks': 'bg-amber-100 text-amber-800',
+      'Transport': 'bg-sky-100 text-sky-800',
+      'Shopping': 'bg-purple-100 text-purple-800',
+      'Bills & Utilities': 'bg-rose-100 text-rose-800',
+      'Income / Top-Up': 'bg-emerald-100 text-emerald-800',
+      'Market Gain/Loss': 'bg-teal-100 text-teal-800',
+      'Transfer': 'bg-indigo-100 text-indigo-800',
+      'Other': 'bg-slate-200 text-slate-700'
+    };
+
+    function getTodayString() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split('T')[0];
+    }
+
+    function formatRupiah(value) {
+      const num = Number(value) || 0;
+      const prefix = num < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
+    }
+
+    function formatCurrency(value, currency = 'IDR') {
+      if (currency === 'USD') {
+        const num = Number(value) || 0;
+        const prefix = num < 0 ? '-$' : '$';
+        return prefix + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return formatRupiah(value);
+    }
+
+    function getAccountCurrency(accName) {
+      return accountCurrencies[accName] || 'IDR';
+    }
+
+    function toIdr(amount, currency = 'IDR') {
+      return currency === 'USD' ? (Number(amount) || 0) * usdRate : (Number(amount) || 0);
+    }
+
+    function itemAmountInIdr(item) {
+      const cur = item.currency || getAccountCurrency(item.account);
+      return toIdr(item.amount, cur);
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      if (!y || !m || !d) return dateStr;
+      return `${d}/${m}/${y}`;
+    }
+
+    function guessCategory(text) {
+      const t = text.toLowerCase();
+      for (const c of customCategories) {
+        if (t.includes(c.toLowerCase())) return c;
+      }
+      if (/coffee|kopi|latte|matcha|boba|tea|teh|jus|juice|lunch|dinner|breakfast|sarapan|food|makan|snack|cemilan|jajan|sate|bakso|mie|nasi|ayam|bebek|ikan|soto|rawon|rendang|gado|warteg|padang|geprek|croissant|burger|pizza|sushi|ramen|roti|kue|cake|donat|resto|cafe|warung|gofood|grabfood|shopeefood|galon|aqua|sembako|beras|telur|sayur|buah|minum/.test(t)) {
+        return 'Food & Drinks';
+      }
+      if (/grab|gojek|maxim|indrive|uber|taxi|taksi|ojek|ojol|bus|transjakarta|kereta|krl|mrt|lrt|pesawat|tiket|travel|fuel|bensin|pertalite|pertamax|solar|shell|parkir|parking|toll|tol|servis|oli|ban|cuci/.test(t)) {
+        return 'Transport';
+      }
+      if (/electricity|listrik|pln|token|water|air|pdam|internet|wifi|indihome|biznet|myrepublic|pulsa|kuota|data|telkomsel|indosat|bill|tagihan|ipl|rent|sewa|kos|kontrakan|cicilan|kpr|tax|pajak|pbb|stnk|bpjs|asuransi|netflix|spotify|youtube|disney|icloud|langganan|subscription/.test(t)) {
+        return 'Bills & Utilities';
+      }
+      if (/shirt|baju|celana|shoes|sepatu|bag|tas|hijab|skincare|kosmetik|sabun|sampo|popok|pampers|susu|mainan|obat|apotek|vitamin|buku|hadiah|kado|shop|tokopedia|shopee|lazada|blibli|mart|indomaret|alfamart|superindo|hypermart|groceries|belanja/.test(t)) {
+        return 'Shopping';
+      }
+      return 'Other';
+    }
+
+    function guessAccount(text) {
+      const t = text.toLowerCase();
+      for (const accName of Object.keys(accounts)) {
+        if (t.includes(accName.toLowerCase())) return accName;
+      }
+      if (/debit/.test(t)) return accounts.hasOwnProperty('Debit Card') ? 'Debit Card' : Object.keys(accounts)[0];
+      if (/credit|kredit|cc\b/.test(t)) return accounts.hasOwnProperty('Credit Card') ? 'Credit Card' : Object.keys(accounts)[0];
+      if (/e-?wallet|gopay|ovo|dana|shopeepay|qris/.test(t)) return accounts.hasOwnProperty('E-Wallet') ? 'E-Wallet' : Object.keys(accounts)[0];
+      if (/bibit|reksa|mutual/.test(t)) return accounts.hasOwnProperty('Bibit') ? 'Bibit' : Object.keys(accounts)[0];
+      if (/gotrade|stock|saham|share|us stock/.test(t)) return accounts.hasOwnProperty('Gotrade') ? 'Gotrade' : Object.keys(accounts)[0];
+      if (/cash|tunai/.test(t)) return accounts.hasOwnProperty('Cash') ? 'Cash' : Object.keys(accounts)[0];
+      return Object.keys(accounts)[0] || 'Debit Card';
+    }
+
+    function triggerAutoPush() {
+      if (syncUrl && autoSyncToggle.checked) {
+        pushToCloud(true);
+      }
+    }
+
+    function addExpenseRecord({ name, amount, category, account, toAccount, date, type = 'expense' }, skipSync = false) {
+      const fallbackAcc = Object.keys(accounts)[0] || 'Debit Card';
+      const targetAccount = accounts.hasOwnProperty(account) ? account : fallbackAcc;
+      const currency = getAccountCurrency(targetAccount);
+
+      if (type === 'transfer') {
+        const destAccount = accounts.hasOwnProperty(toAccount) ? toAccount : fallbackAcc;
+        const destCurrency = getAccountCurrency(destAccount);
+        const convertedDestAmount = currency === destCurrency
+          ? amount
+          : (currency === 'USD' ? amount * usdRate : amount / usdRate);
+
+        expenses.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          type: 'transfer',
+          name: name || `Transfer: ${targetAccount} → ${destAccount}`,
+          amount,
+          currency,
+          destAmount: convertedDestAmount,
+          category: 'Transfer',
+          account: targetAccount,
+          toAccount: destAccount,
+          date: date || getTodayString()
+        });
+        accounts[targetAccount] = (Number(accounts[targetAccount]) || 0) - amount;
+        accounts[destAccount] = (Number(accounts[destAccount]) || 0) + convertedDestAmount;
+        saveExpenses();
+        saveAccounts();
+        renderAll();
+        if (!skipSync) {
+          playFeedback('transfer', false);
+          showInteractiveToast(`🔄 Transfer ke ${destAccount} tercatat!`, 'transfer');
+          sendPhoneNotification('🔄 Transfer Tercatat', `${formatCurrency(amount, currency)} dari ${targetAccount} → ${destAccount}`);
+          triggerAutoPush();
+        }
+        return;
+      }
+
+      const todayStr = getTodayString();
+      const alreadyLoggedToday = expenses.some((item) => item.date === todayStr);
+
+      const isIncome = type === 'income';
+      expenses.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        type: isIncome ? 'income' : 'expense',
+        name,
+        amount,
+        currency,
+        category: isIncome ? 'Income / Top-Up' : (category || guessCategory(name)),
+        account: targetAccount,
+        date: date || getTodayString()
+      });
+      const currentBal = Number(accounts[targetAccount]) || 0;
+      accounts[targetAccount] = isIncome ? currentBal + amount : currentBal - amount;
+      saveExpenses();
+      saveAccounts();
+      renderAll();
+      if (!skipSync) {
+        playFeedback(isIncome ? 'income' : 'expense', !alreadyLoggedToday);
+        if (streakBadgeEl) {
+          streakBadgeEl.classList.add('scale-110');
+          setTimeout(() => streakBadgeEl.classList.remove('scale-110'), 220);
+        }
+        showInteractiveToast(
+          isIncome
+            ? `🎉 Pemasukan +${formatCurrency(amount, currency)} masuk ${targetAccount}!`
+            : `✨ ${name} (${formatCurrency(amount, currency)}) tercatat!`,
+          isIncome ? 'income' : 'expense'
+        );
+        sendPhoneNotification(
+          isIncome ? '🎉 Pemasukan Tercatat' : '✅ Pengeluaran Tercatat',
+          isIncome
+            ? `+${formatCurrency(amount, currency)} masuk ke ${targetAccount} (${name})`
+            : `${name} · ${formatCurrency(amount, currency)} (${targetAccount})`
+        );
+        triggerAutoPush();
+        if (!alreadyLoggedToday && typeof confetti === 'function') {
+          try {
+            confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+          } catch (e) {}
+        }
+      }
+    }
+
+    function syncAccountSelects() {
+      const names = Object.keys(accounts);
+      const currentManual = accountInput.value;
+      const currentTo = toAccountInput.value;
+      const currentBill = billAccountSelect.value;
+      const currentSub = subAccountSelect.value;
+
+      accountInput.innerHTML = '';
+      toAccountInput.innerHTML = '';
+      billAccountSelect.innerHTML = '';
+      subAccountSelect.innerHTML = '';
+
+      names.forEach((name) => {
+        const opt1 = document.createElement('option');
+        opt1.value = name;
+        opt1.textContent = name;
+        accountInput.appendChild(opt1);
+
+        const optTo = document.createElement('option');
+        optTo.value = name;
+        optTo.textContent = name;
+        toAccountInput.appendChild(optTo);
+
+        const opt2 = document.createElement('option');
+        opt2.value = name;
+        opt2.textContent = `Pay from: ${name}`;
+        billAccountSelect.appendChild(opt2);
+
+        const opt3 = document.createElement('option');
+        opt3.value = name;
+        opt3.textContent = name;
+        subAccountSelect.appendChild(opt3);
+      });
+      if (names.includes(currentSub)) subAccountSelect.value = currentSub;
+
+      if (names.includes(currentManual)) accountInput.value = currentManual;
+      if (names.includes(currentTo)) {
+        toAccountInput.value = currentTo;
+      } else if (names.length > 1) {
+        toAccountInput.value = names[1];
+      }
+      if (names.includes(currentBill)) billAccountSelect.value = currentBill;
+    }
+
+    function updateAmountLabel() {
+      const cur = getAccountCurrency(accountInput.value);
+      amountLabel.textContent = cur === 'USD' ? 'Amount (USD $)' : 'Amount (Rp)';
+      amountInput.placeholder = cur === 'USD' ? 'e.g., 25.50' : 'e.g., 25000';
+    }
+
+    async function fetchLiveUsdRate(silent = true) {
+      try {
+        const res = await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const rate = data && data.rates && Number(data.rates.IDR);
+        if (!rate || isNaN(rate)) throw new Error('Invalid rate');
+        usdRate = Math.round(rate);
+        saveUsdRate(usdRate);
+        usdRateInput.value = usdRate;
+        usdRateBadge.textContent = `Kurs Live: 1 USD = ${formatRupiah(usdRate)}`;
+        renderAll();
+      } catch (err) {
+        if (!silent) {
+          usdRateBadge.textContent = `Kurs: 1 USD = ${formatRupiah(usdRate)} (offline)`;
+        }
+      }
+    }
+
+    function renderBalances() {
+      syncAccountSelects();
+      updateAmountLabel();
+      if (!usdRateBadge.textContent.startsWith('Kurs Live:')) {
+        usdRateBadge.textContent = `Kurs: 1 USD = ${formatRupiah(usdRate)}`;
+      }
+      toggleHideBalancesBtn.textContent = balancesHidden ? 'Show Balances' : 'Hide Balances';
+
+      const net = Object.entries(accounts).reduce((sum, [name, val]) => {
+        return sum + toIdr(val, getAccountCurrency(name));
+      }, 0);
+      netBalanceEl.textContent = balancesHidden ? 'Rp ••••••••' : formatRupiah(net);
+
+      accountsGrid.innerHTML = '';
+      Object.entries(accounts).forEach(([name, bal]) => {
+        const cur = getAccountCurrency(name);
+        const accIcons = {
+          'Debit Card': '💳',
+          'Credit Card': '💎',
+          'E-Wallet': '📱',
+          'Cash': '💵',
+          'Bibit': '🌱',
+          'Gotrade': '📈',
+          'Emas Fisik': '🥇'
+        };
+        const icon = accIcons[name] || '🏦';
+
+        const card = document.createElement('div');
+        card.className = 'bg-white/15 backdrop-blur-xs border border-white/15 rounded-2xl px-3 py-2.5';
+
+        const label = document.createElement('div');
+        label.className = 'text-[11px] font-semibold text-emerald-50 truncate';
+        label.textContent = cur === 'USD' ? `${icon} ${name} (USD)` : `${icon} ${name}`;
+
+        const val = document.createElement('div');
+        val.className = `text-sm font-bold mt-0.5 ${!balancesHidden && bal < 0 ? 'text-rose-300' : 'text-white'}`;
+        val.textContent = balancesHidden
+          ? (cur === 'USD' ? '$ ••••••' : 'Rp ••••••')
+          : formatCurrency(bal, cur);
+
+        card.appendChild(label);
+        card.appendChild(val);
+        accountsGrid.appendChild(card);
+      });
+    }
+
+    function renderPortfolio() {
+      holdingsListEl.innerHTML = '';
+      let gotradeTotal = 0;
+
+      if (holdings.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'text-xs text-slate-400 italic py-1';
+        empty.textContent = 'No stocks added yet. Add a US stock ticker above to auto-calculate Gotrade.';
+        holdingsListEl.appendChild(empty);
+      } else {
+        holdings.forEach((h, idx) => {
+          const val = (Number(h.shares) || 0) * (Number(h.price) || 0);
+          gotradeTotal += val;
+
+          const li = document.createElement('li');
+          li.className = 'flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2';
+          const tickerBadge = document.createElement('span');
+          tickerBadge.className = 'font-bold text-slate-900';
+          tickerBadge.textContent = h.ticker;
+          const sharesText = document.createElement('span');
+          sharesText.className = 'text-slate-500';
+          sharesText.textContent = `${h.shares} sh @ $${Number(h.price).toFixed(2)}`;
+          left.appendChild(tickerBadge);
+          left.appendChild(sharesText);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-2';
+          const priceEdit = document.createElement('input');
+          priceEdit.type = 'number';
+          priceEdit.min = '0.01';
+          priceEdit.step = 'any';
+          priceEdit.value = h.price;
+          priceEdit.title = 'Update current stock price ($)';
+          priceEdit.className = 'w-20 rounded border border-slate-300 px-1.5 py-0.5 text-xs text-right';
+          priceEdit.addEventListener('change', () => {
+            const np = parseFloat(priceEdit.value);
+            if (!isNaN(np) && np > 0) {
+              holdings[idx].price = np;
+              syncGotradeFromHoldings();
+            }
+          });
+
+          const totalSpan = document.createElement('span');
+          totalSpan.className = 'font-semibold text-emerald-700 w-20 text-right';
+          totalSpan.textContent = formatCurrency(val, 'USD');
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.textContent = '×';
+          delBtn.className = 'text-slate-400 hover:text-rose-600 font-bold px-1 cursor-pointer';
+          delBtn.addEventListener('click', () => {
+            holdings.splice(idx, 1);
+            syncGotradeFromHoldings();
+          });
+
+          right.appendChild(priceEdit);
+          right.appendChild(totalSpan);
+          right.appendChild(delBtn);
+
+          li.appendChild(left);
+          li.appendChild(right);
+          holdingsListEl.appendChild(li);
+        });
+      }
+
+      gotradeTotalLabel.textContent = balancesHidden
+        ? '$ ••••••'
+        : formatCurrency(accounts['Gotrade'] ?? gotradeTotal, 'USD');
+
+      bibitHoldingsListEl.innerHTML = '';
+      let bibitTotal = 0;
+
+      if (bibitHoldings.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'text-xs text-slate-400 italic py-1';
+        empty.textContent = 'No funds added yet. Add e.g. Danamas Stabil or Sucorinvest Bond Fund above.';
+        bibitHoldingsListEl.appendChild(empty);
+      } else {
+        bibitHoldings.forEach((b, idx) => {
+          const units = Number(b.units ?? b.principal) || 0;
+          const nav = Number(b.nav ?? b.pricePct) || 0;
+          const val = Math.round(units * nav);
+          bibitTotal += val;
+
+          const li = document.createElement('li');
+          li.className = 'flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2';
+          const seriesBadge = document.createElement('span');
+          seriesBadge.className = 'font-bold text-slate-900';
+          seriesBadge.textContent = b.name;
+          const nomText = document.createElement('span');
+          nomText.className = 'text-slate-500';
+          nomText.textContent = `${units} units @ ${formatRupiah(nav)}`;
+          left.appendChild(seriesBadge);
+          left.appendChild(nomText);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-2';
+          const pctEdit = document.createElement('input');
+          pctEdit.type = 'number';
+          pctEdit.min = '1';
+          pctEdit.step = 'any';
+          pctEdit.value = nav;
+          pctEdit.title = 'Update current NAB / price (Rp)';
+          pctEdit.className = 'w-24 rounded border border-slate-300 px-1.5 py-0.5 text-xs text-right';
+          pctEdit.addEventListener('change', () => {
+            const np = parseFloat(pctEdit.value);
+            if (!isNaN(np) && np > 0) {
+              bibitHoldings[idx].nav = np;
+              syncBibitFromHoldings();
+            }
+          });
+
+          const totalSpan = document.createElement('span');
+          totalSpan.className = 'font-semibold text-emerald-700 min-w-[90px] text-right';
+          totalSpan.textContent = balancesHidden ? 'Rp ••••••' : formatRupiah(val);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.textContent = '×';
+          delBtn.className = 'text-slate-400 hover:text-rose-600 font-bold px-1 cursor-pointer';
+          delBtn.addEventListener('click', () => {
+            bibitHoldings.splice(idx, 1);
+            syncBibitFromHoldings();
+          });
+
+          right.appendChild(pctEdit);
+          right.appendChild(totalSpan);
+          right.appendChild(delBtn);
+
+          li.appendChild(left);
+          li.appendChild(right);
+          bibitHoldingsListEl.appendChild(li);
+        });
+      }
+
+      bibitCurrentLabel.textContent = balancesHidden
+        ? 'Rp ••••••'
+        : formatRupiah(accounts['Bibit'] ?? bibitTotal);
+
+      goldGramsInput.value = goldHolding.grams || '';
+      goldPriceGramInput.value = goldHolding.pricePerGram || 1500000;
+      goldPriceModeSelect.value = goldHolding.priceMode || 'spot';
+      const goldVal = Math.round((goldHolding.grams || 0) * (goldHolding.pricePerGram || 0));
+      goldTotalLabel.textContent = balancesHidden
+        ? 'Rp ••••••'
+        : formatRupiah(accounts['Emas Fisik'] ?? goldVal);
+    }
+
+    function syncGoldBalance() {
+      const total = Math.round((Number(goldHolding.grams) || 0) * (Number(goldHolding.pricePerGram) || 0));
+      accounts['Emas Fisik'] = total;
+      saveAccounts();
+      saveGoldHolding();
+      renderAll();
+      triggerAutoPush();
+    }
+
+    async function fetchLiveGoldPrice(silent = false) {
+      if (!silent) goldStatusEl.textContent = 'Mengambil harga emas dunia terbaru...';
+      try {
+        let spotUsdOz = null;
+        try {
+          const r1 = await fetch('https://xaus.com/api/v1/spot?compact=1');
+          if (r1.ok) {
+            const d1 = await r1.json();
+            spotUsdOz = d1.spot_usd_oz || (d1.xau && d1.xau.price);
+          }
+        } catch (_) {}
+
+        if (!spotUsdOz) {
+          const r2 = await fetch('https://api.gold-api.com/price/XAU');
+          if (r2.ok) {
+            const d2 = await r2.json();
+            spotUsdOz = d2.price;
+          }
+        }
+
+        if (!spotUsdOz || isNaN(spotUsdOz)) throw new Error('Unavailable');
+
+        const baseIdrGram = (Number(spotUsdOz) * usdRate) / 31.1035;
+        const mode = goldPriceModeSelect.value || 'spot';
+        const mult = mode === 'antam' ? 1.08 : 1;
+        const priceIdrGram = Math.round(baseIdrGram * mult);
+        goldHolding.pricePerGram = priceIdrGram;
+        goldHolding.priceMode = mode;
+        goldPriceGramInput.value = priceIdrGram;
+        const labelMode = mode === 'antam' ? 'Estimasi Antam +8%' : 'Spot Dunia';
+        goldStatusEl.textContent = `${labelMode}: $${Number(spotUsdOz).toFixed(2)}/oz ≈ ${formatRupiah(priceIdrGram)}/gr.`;
+        syncGoldBalance();
+      } catch (err) {
+        if (!silent) goldStatusEl.textContent = 'Gagal mengambil harga live. Kamu bisa isi harga/gram manual.';
+      }
+    }
+
+    function syncGotradeFromHoldings() {
+      const total = holdings.reduce((sum, h) => sum + (Number(h.shares) || 0) * (Number(h.price) || 0), 0);
+      if (accounts.hasOwnProperty('Gotrade')) {
+        accounts['Gotrade'] = Number(total.toFixed(2));
+        saveAccounts();
+      }
+      saveHoldings();
+      renderAll();
+      triggerAutoPush();
+    }
+
+    function syncBibitFromHoldings() {
+      const total = bibitHoldings.reduce((sum, b) => {
+        const units = Number(b.units ?? b.principal) || 0;
+        const nav = Number(b.nav ?? b.pricePct) || 0;
+        return sum + Math.round(units * nav);
+      }, 0);
+      if (accounts.hasOwnProperty('Bibit')) {
+        accounts['Bibit'] = total;
+        saveAccounts();
+      }
+      saveBibitHoldings();
+      renderAll();
+      triggerAutoPush();
+    }
+
+    function calculateStreak() {
+      const dates = new Set(expenses.map((e) => e.date).filter(Boolean));
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const offset = d.getTimezoneOffset() * 60000;
+        const key = new Date(d.getTime() - offset).toISOString().split('T')[0];
+        if (dates.has(key)) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else if (i === 0) {
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderEngagement() {
+      const streak = calculateStreak();
+      streakBadgeEl.textContent = streak > 0
+        ? `🔥 ${streak}-Day Streak!`
+        : '🔥 Mulai Streak Hari Ini';
+
+      const investTotal = toIdr(accounts['Bibit'] || 0, getAccountCurrency('Bibit')) +
+        toIdr(accounts['Gotrade'] || 0, getAccountCurrency('Gotrade'));
+      const pct = familyGoal.target > 0 ? Math.min(100, Math.round((investTotal / familyGoal.target) * 100)) : 0;
+
+      goalTitleDisplay.textContent = familyGoal.name;
+      goalBarEl.style.width = `${pct}%`;
+      goalProgressText.textContent = balancesHidden
+        ? `${pct}% tercapai dari tabungan investasi (Bibit + Gotrade)`
+        : `${pct}% tercapai (${formatRupiah(investTotal)} / ${formatRupiah(familyGoal.target)})`;
+    }
+
+    function renderBudget() {
+      const currentMonth = getTodayString().slice(0, 7);
+      const monthExpenses = expenses.filter((item) => (!item.type || item.type === 'expense') && (!item.date || item.date.startsWith(currentMonth)));
+      const spentThisMonth = monthExpenses.reduce((sum, item) => sum + itemAmountInIdr(item), 0);
+
+      const budgetEntries = Object.entries(categoryBudgets).filter(([, lim]) => Number(lim) > 0);
+      const totalCap = budgetEntries.length > 0
+        ? budgetEntries.reduce((s, [, lim]) => s + Number(lim), 0)
+        : monthlyBudget;
+
+      const pct = totalCap > 0 ? Math.round((spentThisMonth / totalCap) * 100) : 0;
+      const barWidth = Math.min(pct, 100);
+
+      budgetSummaryEl.textContent = `${formatRupiah(spentThisMonth)} / ${formatRupiah(totalCap)}`;
+      budgetBarEl.style.width = `${barWidth}%`;
+
+      if (pct >= 100) {
+        budgetBarEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        budgetNoteEl.className = 'text-xs font-medium text-rose-600';
+        budgetNoteEl.textContent = `Over budget (${pct}% terpakai bulan ini).`;
+      } else if (pct >= 75) {
+        budgetBarEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+        budgetNoteEl.className = 'text-xs font-medium text-amber-700';
+        budgetNoteEl.textContent = `Hampir penuh: ${pct}% budget bulan ini terpakai.`;
+      } else {
+        budgetBarEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+        budgetNoteEl.className = 'text-xs text-slate-500';
+        budgetNoteEl.textContent = `${pct}% dari total budget kategori terpakai.`;
+      }
+
+      const now = new Date();
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
+      const remaining = Math.max(0, totalCap - spentThisMonth);
+      dailyAllowanceEl.textContent = `Sisa aman/hari: ${formatRupiah(remaining / daysLeft)}`;
+
+      categoryBudgetsListEl.innerHTML = '';
+      budgetEntries.forEach(([cat, limit]) => {
+        const catSpent = monthExpenses
+          .filter((item) => item.category === cat)
+          .reduce((s, item) => s + itemAmountInIdr(item), 0);
+        const cPct = limit > 0 ? Math.round((catSpent / limit) * 100) : 0;
+        const cWidth = Math.min(cPct, 100);
+        const barCol = cPct >= 100 ? 'bg-rose-500' : cPct >= 75 ? 'bg-amber-500' : 'bg-emerald-500';
+
+        const row = document.createElement('div');
+        row.className = 'bg-white border border-slate-200 rounded-xl px-3 py-2 space-y-1';
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2 text-xs';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'font-semibold text-slate-700';
+        lbl.textContent = `${cat} (${cPct}%)`;
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-2';
+
+        const amt = document.createElement('span');
+        amt.className = 'text-[11px] font-medium text-slate-600';
+        amt.textContent = `${formatRupiah(catSpent)} / ${formatRupiah(limit)}`;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = '×';
+        delBtn.className = 'text-slate-400 hover:text-rose-600 font-bold cursor-pointer';
+        delBtn.addEventListener('click', () => {
+          delete categoryBudgets[cat];
+          saveCategoryBudgets();
+          renderBudget();
+          triggerAutoPush();
+        });
+
+        right.appendChild(amt);
+        right.appendChild(delBtn);
+        top.appendChild(lbl);
+        top.appendChild(right);
+
+        const track = document.createElement('div');
+        track.className = 'w-full h-1.5 bg-slate-100 rounded-full overflow-hidden';
+        const fill = document.createElement('div');
+        fill.className = `h-full ${barCol} rounded-full transition-all duration-300`;
+        fill.style.width = `${cWidth}%`;
+        track.appendChild(fill);
+
+        row.appendChild(top);
+        row.appendChild(track);
+        categoryBudgetsListEl.appendChild(row);
+      });
+    }
+
+    function populateSubDaySelect() {
+      if (!subDayInput || subDayInput.options.length > 0) return;
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d);
+        opt.textContent = `Tgl Bayar: ${d}`;
+        subDayInput.appendChild(opt);
+      }
+      subDayInput.value = '1';
+    }
+
+    function renderSubscriptions() {
+      populateSubDaySelect();
+      subsListEl.innerHTML = '';
+      if (subscriptions.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'text-xs text-slate-500 italic py-1';
+        empty.textContent = 'Belum ada langganan rutin. Tambahkan Netflix, Spotify, atau WiFi di atas.';
+        subsListEl.appendChild(empty);
+        return;
+      }
+
+      const curMonth = getTodayString().slice(0, 7);
+      subscriptions.forEach((sub, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex flex-wrap items-center justify-between gap-2 bg-white border border-indigo-200 rounded-lg px-3 py-2 text-xs';
+
+        const left = document.createElement('div');
+        left.className = 'min-w-0';
+        const title = document.createElement('div');
+        title.className = 'font-semibold text-slate-800';
+        title.textContent = `${sub.name} · ${formatCurrency(sub.amount, getAccountCurrency(sub.account))}`;
+        const meta = document.createElement('div');
+        meta.className = 'text-[11px] text-slate-500';
+        const subDay = Math.min(31, Math.max(1, Number(sub.day) || 1));
+        const loggedBadge = sub.lastLoggedMonth === curMonth ? ' · ✅ Tercatat bulan ini' : '';
+        meta.textContent = `${sub.account} · Bayar tgl ${subDay}${loggedBadge}`;
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-1.5';
+
+        const daySelect = document.createElement('select');
+        daySelect.ariaLabel = `Tanggal pembayaran ${sub.name}`;
+        daySelect.title = 'Ubah tanggal pembayaran tiap bulan';
+        daySelect.className = 'rounded-md border border-indigo-200 bg-indigo-50/40 text-indigo-800 px-1.5 py-1 text-[11px] cursor-pointer';
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d);
+          opt.textContent = `Tgl ${d}`;
+          daySelect.appendChild(opt);
+        }
+        daySelect.value = String(subDay);
+        daySelect.addEventListener('change', () => {
+          sub.day = parseInt(daySelect.value, 10) || 1;
+          saveSubscriptions();
+          processDueSubscriptions();
+          renderSubscriptions();
+          triggerAutoPush();
+        });
+        right.appendChild(daySelect);
+
+        const runNowBtn = document.createElement('button');
+        runNowBtn.type = 'button';
+        runNowBtn.textContent = 'Catat';
+        runNowBtn.className = 'rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-2 py-1 text-[11px] cursor-pointer';
+        runNowBtn.addEventListener('click', () => {
+          sub.lastLoggedMonth = curMonth;
+          saveSubscriptions();
+          addExpenseRecord({
+            name: sub.name,
+            amount: sub.amount,
+            category: 'Bills & Utilities',
+            account: sub.account,
+            date: getTodayString(),
+            type: 'expense'
+          });
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = '×';
+        delBtn.className = 'text-slate-400 hover:text-rose-600 font-bold px-1 cursor-pointer';
+        delBtn.addEventListener('click', () => {
+          subscriptions.splice(idx, 1);
+          saveSubscriptions();
+          renderSubscriptions();
+          triggerAutoPush();
+        });
+
+        right.appendChild(runNowBtn);
+        right.appendChild(delBtn);
+        li.appendChild(left);
+        li.appendChild(right);
+        subsListEl.appendChild(li);
+      });
+    }
+
+    function processDueSubscriptions() {
+      const now = new Date();
+      const curMonth = getTodayString().slice(0, 7);
+      const todayDay = now.getDate();
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const dueNames = [];
+
+      subscriptions.forEach((sub) => {
+        const targetDay = Math.min(Math.max(1, Number(sub.day) || 1), daysInMonth);
+        if (sub.lastLoggedMonth !== curMonth && todayDay >= targetDay) {
+          sub.lastLoggedMonth = curMonth;
+          const dayStr = String(targetDay).padStart(2, '0');
+          dueNames.push(sub.name);
+          addExpenseRecord({
+            name: sub.name,
+            amount: sub.amount,
+            category: 'Bills & Utilities',
+            account: sub.account,
+            date: `${curMonth}-${dayStr}`,
+            type: 'expense'
+          }, true);
+        }
+      });
+
+      if (dueNames.length > 0) {
+        saveSubscriptions();
+        subsStatusEl.textContent = `🔔 Otomatis mencatat langganan bulan ini: ${dueNames.join(', ')}`;
+        renderSubscriptions();
+        triggerAutoPush();
+      }
+    }
+
+    function getDateFilteredExpenses() {
+      const fromDate = recapFromInput.value;
+      const toDate = recapToInput.value;
+      clearDateRangeBtn.classList.toggle('hidden', !fromDate && !toDate);
+
+      return expenses.filter((item) => {
+        const d = item.date || '';
+        if (fromDate && (!d || d < fromDate)) return false;
+        if (toDate && (!d || d > toDate)) return false;
+        return true;
+      });
+    }
+
+    function syncBreakdownMonthOptions(onlyExpenses) {
+      if (!breakdownMonthFilter) return;
+      const curVal = breakdownMonthFilter.value || 'All';
+      const months = Array.from(new Set(onlyExpenses.map((item) => (item.date || getTodayString()).slice(0, 7)))).sort().reverse();
+      breakdownMonthFilter.innerHTML = '<option value="All">All Months</option>';
+      months.forEach((ym) => {
+        const [y, m] = ym.split('-');
+        const label = new Date(Number(y), Number(m) - 1, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = label;
+        breakdownMonthFilter.appendChild(opt);
+      });
+      if (curVal === 'All' || months.includes(curVal)) {
+        breakdownMonthFilter.value = curVal;
+      } else {
+        breakdownMonthFilter.value = 'All';
+      }
+    }
+
+    function renderBreakdown(sourceExpenses) {
+      const baseExpenses = Array.isArray(sourceExpenses) ? sourceExpenses : getDateFilteredExpenses();
+      breakdownList.innerHTML = '';
+
+      const onlyExpenses = baseExpenses.filter((item) => !item.type || item.type === 'expense');
+      if (onlyExpenses.length === 0) {
+        if (trendSection) trendSection.classList.add('hidden');
+        breakdownSection.classList.add('hidden');
+        return;
+      }
+
+      if (trendSection) trendSection.classList.remove('hidden');
+      breakdownSection.classList.remove('hidden');
+      syncBreakdownMonthOptions(onlyExpenses);
+
+      const selectedMonth = breakdownMonthFilter ? breakdownMonthFilter.value : 'All';
+      const breakdownExpenses = selectedMonth === 'All'
+        ? onlyExpenses
+        : onlyExpenses.filter((item) => (item.date || getTodayString()).slice(0, 7) === selectedMonth);
+
+      if (breakdownExpenses.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'text-xs text-slate-400 italic';
+        emptyMsg.textContent = 'No expenses recorded for this month.';
+        breakdownList.appendChild(emptyMsg);
+        renderMonthlyChart(onlyExpenses);
+        return;
+      }
+
+      const grandTotal = breakdownExpenses.reduce((sum, item) => sum + itemAmountInIdr(item), 0);
+      const totalsByCategory = {};
+
+      breakdownExpenses.forEach((item) => {
+        totalsByCategory[item.category] = (totalsByCategory[item.category] || 0) + itemAmountInIdr(item);
+      });
+
+      Object.entries(totalsByCategory)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([category, amount]) => {
+          const percent = grandTotal > 0 ? Math.round((amount / grandTotal) * 100) : 0;
+
+          const row = document.createElement('div');
+          row.className = 'space-y-1';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between text-xs';
+
+          const label = document.createElement('span');
+          label.className = 'font-medium text-slate-700';
+          label.textContent = `${category} (${percent}%)`;
+
+          const value = document.createElement('span');
+          value.className = 'font-semibold text-slate-800';
+          value.textContent = formatRupiah(amount);
+
+          header.appendChild(label);
+          header.appendChild(value);
+
+          const track = document.createElement('div');
+          track.className = 'w-full h-2 bg-slate-100 rounded-full overflow-hidden';
+
+          const bar = document.createElement('div');
+          bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+          bar.style.width = `${percent}%`;
+
+          track.appendChild(bar);
+          row.appendChild(header);
+          row.appendChild(track);
+          breakdownList.appendChild(row);
+        });
+
+      renderMonthlyChart(onlyExpenses);
+    }
+
+    function isWifeAccount(accountName) {
+      return String(accountName || '').trim().toLowerCase() === 'bca ibu';
+    }
+
+    function updateTrendCatButtonLabel(allCats) {
+      if (!trendCatBtnLabel) return;
+      if (selectedTrendCategories === null || selectedTrendCategories.size === allCats.length) {
+        trendCatBtnLabel.textContent = 'Categories (All)';
+      } else if (selectedTrendCategories.size === 0) {
+        trendCatBtnLabel.textContent = 'Categories (0)';
+      } else if (selectedTrendCategories.size === 1) {
+        trendCatBtnLabel.textContent = Array.from(selectedTrendCategories)[0];
+      } else {
+        trendCatBtnLabel.textContent = `Categories (${selectedTrendCategories.size}/${allCats.length})`;
+      }
+    }
+
+    function renderTrendCategoryCheckboxes(catsList) {
+      if (!trendCatCheckboxes) return;
+      const allCats = catsList || getAllExpenseCategories();
+      if (selectedTrendCategories !== null) {
+        // Keep only still-existing categories
+        selectedTrendCategories = new Set(Array.from(selectedTrendCategories).filter((c) => allCats.includes(c)));
+      }
+      trendCatCheckboxes.innerHTML = '';
+      allCats.forEach((cat) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'flex items-center gap-2 px-1.5 py-1 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'rounded border-slate-300 text-emerald-600 focus:ring-emerald-500';
+        cb.checked = selectedTrendCategories === null || selectedTrendCategories.has(cat);
+        cb.addEventListener('change', () => {
+          if (selectedTrendCategories === null) {
+            selectedTrendCategories = new Set(allCats);
+          }
+          if (cb.checked) {
+            selectedTrendCategories.add(cat);
+          } else {
+            selectedTrendCategories.delete(cat);
+          }
+          if (selectedTrendCategories.size === allCats.length) {
+            selectedTrendCategories = null;
+          }
+          updateTrendCatButtonLabel(allCats);
+          renderBreakdown();
+        });
+        const span = document.createElement('span');
+        span.className = 'truncate';
+        span.textContent = cat;
+        lbl.appendChild(cb);
+        lbl.appendChild(span);
+        trendCatCheckboxes.appendChild(lbl);
+      });
+      updateTrendCatButtonLabel(allCats);
+    }
+
+    function renderMonthlyChart(onlyExpenses) {
+      if (typeof Chart === 'undefined' || !monthlyChartCanvas) return;
+
+      const ownerMode = trendOwnerFilter ? trendOwnerFilter.value : 'merged';
+      const allCats = getAllExpenseCategories();
+      const catFiltered = selectedTrendCategories === null
+        ? onlyExpenses
+        : onlyExpenses.filter((item) => selectedTrendCategories.has(item.category || 'Other'));
+
+      const ownerFiltered = ownerMode === 'bapak'
+        ? catFiltered.filter((item) => !isWifeAccount(item.account))
+        : (ownerMode === 'ibu'
+          ? catFiltered.filter((item) => isWifeAccount(item.account))
+          : catFiltered);
+
+      const byMonthMerged = {};
+      const byMonthBapak = {};
+      const byMonthIbu = {};
+      const allMonthsSet = new Set();
+      let totalMerged = 0;
+      let totalBapak = 0;
+      let totalIbu = 0;
+
+      ownerFiltered.forEach((item) => {
+        const monthKey = (item.date || getTodayString()).slice(0, 7);
+        const amt = itemAmountInIdr(item);
+        allMonthsSet.add(monthKey);
+        byMonthMerged[monthKey] = (byMonthMerged[monthKey] || 0) + amt;
+        totalMerged += amt;
+        if (isWifeAccount(item.account)) {
+          byMonthIbu[monthKey] = (byMonthIbu[monthKey] || 0) + amt;
+          totalIbu += amt;
+        } else {
+          byMonthBapak[monthKey] = (byMonthBapak[monthKey] || 0) + amt;
+          totalBapak += amt;
+        }
+      });
+
+      if (trendOwnerSummary) {
+        if (ownerMode === 'bapak') {
+          trendOwnerSummary.textContent = `Bapak Only: ${formatCurrency(totalMerged, 'IDR')}`;
+        } else if (ownerMode === 'ibu') {
+          trendOwnerSummary.textContent = `Ibu Only (BCA Ibu): ${formatCurrency(totalMerged, 'IDR')}`;
+        } else if (ownerMode === 'split') {
+          trendOwnerSummary.textContent = `Bapak: ${formatCurrency(totalBapak, 'IDR')} · Ibu (BCA Ibu): ${formatCurrency(totalIbu, 'IDR')}`;
+        } else {
+          trendOwnerSummary.textContent = `Merged (Bapak + Ibu): ${formatCurrency(totalMerged, 'IDR')}`;
+        }
+      }
+
+      const sortedMonths = Array.from(allMonthsSet).sort().slice(-6);
+      const labels = sortedMonths.map((ym) => {
+        const [y, m] = ym.split('-');
+        const dateObj = new Date(Number(y), Number(m) - 1, 1);
+        return dateObj.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+      });
+
+      const datasets = ownerMode === 'split'
+        ? [
+            {
+              label: 'Bapak (My Accounts)',
+              data: sortedMonths.map((ym) => byMonthBapak[ym] || 0),
+              backgroundColor: '#10b981',
+              borderRadius: 6
+            },
+            {
+              label: 'Ibu (BCA Ibu)',
+              data: sortedMonths.map((ym) => byMonthIbu[ym] || 0),
+              backgroundColor: '#f43f5e',
+              borderRadius: 6
+            }
+          ]
+        : [
+            {
+              label: ownerMode === 'ibu'
+                ? 'Ibu (BCA Ibu)'
+                : (ownerMode === 'bapak' ? 'Bapak (My Accounts)' : 'Total Spent (Bapak + Ibu)'),
+              data: sortedMonths.map((ym) => byMonthMerged[ym] || 0),
+              backgroundColor: ownerMode === 'ibu' ? '#f43f5e' : '#10b981',
+              borderRadius: 6
+            }
+          ];
+
+      if (monthlyChartInstance) {
+        monthlyChartInstance.destroy();
+      }
+
+      monthlyChartInstance = new Chart(monthlyChartCanvas, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: ownerMode === 'split',
+              position: 'top',
+              labels: {
+                boxWidth: 12,
+                font: { size: 11 }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: (val) => 'Rp ' + Number(val).toLocaleString('id-ID')
+              }
+            }
+          }
+        }
+      });
+
+      if (trendCategorySplit) {
+        trendCategorySplit.innerHTML = '';
+        const catTotals = {};
+        const splitSource = ownerMode === 'bapak'
+          ? onlyExpenses.filter((item) => !isWifeAccount(item.account))
+          : (ownerMode === 'ibu'
+            ? onlyExpenses.filter((item) => isWifeAccount(item.account))
+            : onlyExpenses);
+
+        splitSource.forEach((item) => {
+          const cat = item.category || 'Other';
+          catTotals[cat] = (catTotals[cat] || 0) + itemAmountInIdr(item);
+        });
+
+        Object.entries(catTotals)
+          .sort((a, b) => b[1] - a[1])
+          .forEach(([cat, total]) => {
+            const isChecked = selectedTrendCategories === null || selectedTrendCategories.has(cat);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = isChecked
+              ? 'text-left rounded-xl border border-emerald-300 bg-emerald-50/60 hover:bg-emerald-100/60 px-3 py-2 text-xs transition-colors cursor-pointer'
+              : 'text-left rounded-xl border border-slate-200 bg-slate-50 opacity-55 hover:opacity-80 px-3 py-2 text-xs transition-colors cursor-pointer';
+
+            const top = document.createElement('div');
+            top.className = 'flex items-center justify-between gap-2 font-semibold text-slate-800';
+            const catSpan = document.createElement('span');
+            catSpan.textContent = `${isChecked ? '☑' : '☐'} ${cat}`;
+            const totSpan = document.createElement('span');
+            totSpan.className = 'text-slate-700';
+            totSpan.textContent = formatCurrency(total, 'IDR');
+            top.appendChild(catSpan);
+            top.appendChild(totSpan);
+
+            btn.appendChild(top);
+            btn.addEventListener('click', () => {
+              if (selectedTrendCategories === null) {
+                selectedTrendCategories = new Set(allCats);
+              }
+              if (selectedTrendCategories.has(cat)) {
+                selectedTrendCategories.delete(cat);
+              } else {
+                selectedTrendCategories.add(cat);
+              }
+              if (selectedTrendCategories.size === allCats.length) {
+                selectedTrendCategories = null;
+              }
+              renderTrendCategoryCheckboxes(allCats);
+              renderMonthlyChart(onlyExpenses);
+            });
+            trendCategorySplit.appendChild(btn);
+          });
+      }
+    }
+
+    const deletedHistory = [];
+    const undoDeleteBtn = document.getElementById('undo-delete-btn');
+
+    function updateUndoButtonUI() {
+      if (!undoDeleteBtn) return;
+      undoDeleteBtn.classList.toggle('hidden', deletedHistory.length === 0);
+      if (deletedHistory.length > 0) {
+        undoDeleteBtn.textContent = deletedHistory.length > 1
+          ? `↩️ Undo Hapus (${deletedHistory.length})`
+          : '↩️ Undo Hapus';
+      }
+    }
+
+    function restoreLastDeleted() {
+      if (deletedHistory.length === 0) return;
+      const { item, index } = deletedHistory.pop();
+      const insertAt = Math.min(Math.max(0, index), expenses.length);
+      expenses.splice(insertAt, 0, item);
+
+      if (item.type === 'transfer') {
+        if (item.account && accounts.hasOwnProperty(item.account)) {
+          accounts[item.account] = (Number(accounts[item.account]) || 0) - item.amount;
+        }
+        if (item.toAccount && accounts.hasOwnProperty(item.toAccount)) {
+          const addAmt = typeof item.destAmount === 'number' ? item.destAmount : item.amount;
+          accounts[item.toAccount] = (Number(accounts[item.toAccount]) || 0) + addAmt;
+        }
+        saveAccounts();
+      } else if (item.account && accounts.hasOwnProperty(item.account)) {
+        const currentBal = Number(accounts[item.account]) || 0;
+        accounts[item.account] = item.type === 'income'
+          ? currentBal + item.amount
+          : currentBal - item.amount;
+        saveAccounts();
+      }
+
+      saveExpenses();
+      updateUndoButtonUI();
+      renderAll();
+      triggerAutoPush();
+      const existingUndoToast = document.getElementById('undo-toast');
+      if (existingUndoToast) existingUndoToast.remove();
+      if (typeof playFeedback === 'function') playFeedback('transfer', false);
+      if (typeof showInteractiveToast === 'function') {
+        showInteractiveToast(`↩️ "${item.name}" dikembalikan!`, 'income');
+      }
+    }
+
+    function showUndoToast(itemName) {
+      let toast = document.getElementById('undo-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'undo-toast';
+        document.body.appendChild(toast);
+      }
+      toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2.5 rounded-full shadow-xl bg-slate-900 text-white text-xs font-medium max-w-[92vw]';
+      toast.innerHTML = '';
+
+      const label = document.createElement('span');
+      label.className = 'truncate';
+      label.textContent = `🗑️ "${itemName}" dihapus`;
+
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'shrink-0 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 text-[11px] cursor-pointer transition-colors';
+      undoBtn.textContent = '↩️ Undo';
+      undoBtn.addEventListener('click', () => {
+        clearTimeout(toast._hideTimer);
+        restoreLastDeleted();
+      });
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'shrink-0 text-slate-400 hover:text-white font-bold px-1 cursor-pointer';
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', () => {
+        clearTimeout(toast._hideTimer);
+        toast.remove();
+      });
+
+      toast.appendChild(label);
+      toast.appendChild(undoBtn);
+      toast.appendChild(closeBtn);
+
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        if (toast && toast.parentNode) toast.remove();
+      }, 7000);
+    }
+
+    if (undoDeleteBtn) {
+      undoDeleteBtn.addEventListener('click', restoreLastDeleted);
+    }
+
+    function renderExpenses() {
+      listEl.innerHTML = '';
+      const dateFiltered = getDateFilteredExpenses();
+      renderBreakdown(dateFiltered);
+
+      exportBtn.disabled = expenses.length === 0;
+      if (exportPdfBtn) exportPdfBtn.disabled = expenses.length === 0;
+
+      const selectedCategory = filterInput.value;
+      const query = searchInput.value.trim().toLowerCase();
+      const sortOrder = dateSortSelect.value;
+
+      const visibleExpenses = dateFiltered
+        .filter((item) => {
+          const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+          const matchesSearch = !query ||
+            item.name.toLowerCase().includes(query) ||
+            (item.account && item.account.toLowerCase().includes(query));
+          return matchesCat && matchesSearch;
+        })
+        .sort((a, b) => {
+          const da = a.date || '';
+          const db = b.date || '';
+          if (da !== db) {
+            return sortOrder === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+          }
+          return sortOrder === 'oldest' ? a.id - b.id : b.id - a.id;
+        });
+
+      const total = visibleExpenses
+        .filter((item) => !item.type || item.type === 'expense')
+        .reduce((sum, item) => sum + itemAmountInIdr(item), 0);
+      totalEl.textContent = formatRupiah(total);
+      totalLabelEl.textContent = selectedCategory === 'All'
+        ? 'Total Spent'
+        : `Total (${selectedCategory})`;
+
+      if (visibleExpenses.length === 0) {
+        emptyStateEl.textContent = expenses.length === 0
+          ? 'No expenses yet. Add your first one above!'
+          : 'No matching entries found.';
+        emptyStateEl.classList.remove('hidden');
+        countEl.textContent = '0 items';
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      countEl.textContent = visibleExpenses.length === 1 ? '1 item' : `${visibleExpenses.length} items`;
+
+      visibleExpenses.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3';
+
+        if (editingId === item.id) {
+          const editForm = document.createElement('form');
+          editForm.className = 'w-full space-y-2';
+
+          const row1 = document.createElement('div');
+          row1.className = 'flex flex-wrap items-center gap-2';
+
+          const editName = document.createElement('input');
+          editName.type = 'text';
+          editName.value = item.name;
+          editName.required = true;
+          editName.className = 'flex-1 min-w-[120px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900';
+
+          const editAmt = document.createElement('input');
+          editAmt.type = 'number';
+          editAmt.min = '1';
+          editAmt.step = 'any';
+          editAmt.value = item.amount;
+          editAmt.required = true;
+          editAmt.className = 'w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900';
+
+          row1.appendChild(editName);
+          row1.appendChild(editAmt);
+
+          const row2 = document.createElement('div');
+          row2.className = 'flex flex-wrap items-center justify-between gap-2';
+
+          const selectorsWrap = document.createElement('div');
+          selectorsWrap.className = 'flex flex-wrap items-center gap-2';
+
+          let editCat = null;
+          if (!item.type || item.type === 'expense') {
+            editCat = document.createElement('select');
+            editCat.className = 'rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800';
+            getAllExpenseCategories().forEach((c) => {
+              const opt = document.createElement('option');
+              opt.value = c;
+              opt.textContent = c;
+              if (c === item.category) opt.selected = true;
+              editCat.appendChild(opt);
+            });
+            selectorsWrap.appendChild(editCat);
+          }
+
+          const editAcc = document.createElement('select');
+          editAcc.className = 'rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800';
+          Object.keys(accounts).forEach((accName) => {
+            const opt = document.createElement('option');
+            opt.value = accName;
+            opt.textContent = accName;
+            if (accName === item.account) opt.selected = true;
+            editAcc.appendChild(opt);
+          });
+          selectorsWrap.appendChild(editAcc);
+
+          const actionsWrap = document.createElement('div');
+          actionsWrap.className = 'flex items-center gap-1.5';
+
+          const saveEditBtn = document.createElement('button');
+          saveEditBtn.type = 'submit';
+          saveEditBtn.className = 'rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3 py-1.5 cursor-pointer';
+          saveEditBtn.textContent = 'Save';
+
+          const cancelEditBtn = document.createElement('button');
+          cancelEditBtn.type = 'button';
+          cancelEditBtn.className = 'rounded-lg text-slate-500 hover:text-slate-800 text-xs font-medium px-2 py-1.5 cursor-pointer';
+          cancelEditBtn.textContent = 'Cancel';
+          cancelEditBtn.addEventListener('click', () => {
+            editingId = null;
+            renderExpenses();
+          });
+
+          actionsWrap.appendChild(saveEditBtn);
+          actionsWrap.appendChild(cancelEditBtn);
+          row2.appendChild(selectorsWrap);
+          row2.appendChild(actionsWrap);
+
+          editForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newName = editName.value.trim();
+            const newAmt = parseFloat(editAmt.value);
+            const newAcc = editAcc.value;
+            if (!newName || isNaN(newAmt) || newAmt <= 0) return;
+
+            if (item.type === 'transfer') {
+              if (item.account && accounts.hasOwnProperty(item.account)) {
+                accounts[item.account] = (Number(accounts[item.account]) || 0) + item.amount;
+              }
+              if (item.toAccount && accounts.hasOwnProperty(item.toAccount)) {
+                accounts[item.toAccount] = (Number(accounts[item.toAccount]) || 0) - item.amount;
+              }
+              if (accounts.hasOwnProperty(newAcc)) {
+                accounts[newAcc] = (Number(accounts[newAcc]) || 0) - newAmt;
+              }
+              if (item.toAccount && accounts.hasOwnProperty(item.toAccount)) {
+                accounts[item.toAccount] = (Number(accounts[item.toAccount]) || 0) + newAmt;
+              }
+              item.account = newAcc;
+            } else {
+              if (item.account && accounts.hasOwnProperty(item.account)) {
+                const oldCur = Number(accounts[item.account]) || 0;
+                accounts[item.account] = item.type === 'income' ? oldCur - item.amount : oldCur + item.amount;
+              }
+              if (accounts.hasOwnProperty(newAcc)) {
+                const newCur = Number(accounts[newAcc]) || 0;
+                accounts[newAcc] = item.type === 'income' ? newCur + newAmt : newCur - newAmt;
+              }
+              item.account = newAcc;
+              if (editCat) item.category = editCat.value;
+            }
+
+            item.currency = getAccountCurrency(newAcc);
+            saveAccounts();
+            item.name = newName;
+            item.amount = newAmt;
+            saveExpenses();
+            editingId = null;
+            renderAll();
+            triggerAutoPush();
+          });
+
+          editForm.appendChild(row1);
+          editForm.appendChild(row2);
+          li.appendChild(editForm);
+          listEl.appendChild(li);
+          return;
+        }
+
+        const leftDiv = document.createElement('div');
+        leftDiv.className = 'flex flex-col gap-1 min-w-0';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'text-sm font-medium text-slate-800 truncate';
+        nameSpan.textContent = item.name;
+
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'flex items-center gap-1.5 flex-wrap';
+
+        const catBadge = document.createElement('span');
+        const badgeStyle = categoryColors[item.category] || categoryColors['Other'];
+        catBadge.className = `inline-block w-fit text-[11px] font-medium px-2 py-0.5 rounded-full ${badgeStyle}`;
+        catBadge.textContent = item.category;
+        metaDiv.appendChild(catBadge);
+
+        if (item.account) {
+          const accBadge = document.createElement('span');
+          accBadge.className = 'inline-block w-fit text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+          accBadge.textContent = item.type === 'transfer' && item.toAccount
+            ? `${item.account} → ${item.toAccount}`
+            : item.account;
+          metaDiv.appendChild(accBadge);
+        }
+
+        if (item.date) {
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'text-[11px] text-slate-400';
+          dateSpan.textContent = formatDate(item.date);
+          metaDiv.appendChild(dateSpan);
+        }
+
+        leftDiv.appendChild(nameSpan);
+        leftDiv.appendChild(metaDiv);
+
+        const rightDiv = document.createElement('div');
+        rightDiv.className = 'flex items-center gap-3 shrink-0';
+
+        const isIncome = item.type === 'income';
+        const isTransfer = item.type === 'transfer';
+        const itemCur = item.currency || getAccountCurrency(item.account);
+        const amountSpan = document.createElement('span');
+        amountSpan.className = isTransfer
+          ? 'text-sm font-semibold text-indigo-600'
+          : isIncome
+            ? 'text-sm font-semibold text-emerald-600'
+            : 'text-sm font-semibold text-slate-800';
+        amountSpan.textContent = (isTransfer ? '⇄ ' : isIncome ? '+' : '-') + formatCurrency(item.amount, itemCur);
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'text-xs font-medium text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 px-2 py-1 rounded-lg transition-colors cursor-pointer';
+        editBtn.textContent = 'Edit';
+        editBtn.setAttribute('aria-label', `Edit ${item.name}`);
+        editBtn.addEventListener('click', () => {
+          editingId = item.id;
+          renderExpenses();
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition-colors cursor-pointer';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.setAttribute('aria-label', `Delete ${item.name}`);
+        deleteBtn.addEventListener('click', () => {
+          const origIdx = expenses.findIndex((exp) => exp.id === item.id);
+          const snapshot = { ...item };
+          if (item.type === 'transfer') {
+            if (item.account && accounts.hasOwnProperty(item.account)) {
+              accounts[item.account] = (Number(accounts[item.account]) || 0) + item.amount;
+            }
+            if (item.toAccount && accounts.hasOwnProperty(item.toAccount)) {
+              const revAmt = typeof item.destAmount === 'number' ? item.destAmount : item.amount;
+              accounts[item.toAccount] = (Number(accounts[item.toAccount]) || 0) - revAmt;
+            }
+            saveAccounts();
+          } else if (item.account && accounts.hasOwnProperty(item.account)) {
+            const currentBal = Number(accounts[item.account]) || 0;
+            accounts[item.account] = item.type === 'income'
+              ? currentBal - item.amount
+              : currentBal + item.amount;
+            saveAccounts();
+          }
+          deletedHistory.push({ item: snapshot, index: origIdx >= 0 ? origIdx : 0 });
+          expenses = expenses.filter((exp) => exp.id !== item.id);
+          saveExpenses();
+          updateUndoButtonUI();
+          renderAll();
+          triggerAutoPush();
+          showUndoToast(snapshot.name);
+        });
+
+        rightDiv.appendChild(amountSpan);
+        rightDiv.appendChild(editBtn);
+        rightDiv.appendChild(deleteBtn);
+
+        li.appendChild(leftDiv);
+        li.appendChild(rightDiv);
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateSyncButtons() {
+      const hasUrl = Boolean(syncUrl);
+      syncPullBtn.disabled = !hasUrl;
+      syncPushBtn.disabled = !hasUrl;
+      copySyncLinkBtn.classList.toggle('hidden', !hasUrl);
+      if (hasUrl && syncStatusEl.textContent.startsWith('Not connected')) {
+        syncStatusEl.textContent = 'Connected. Use Push to save online or Pull to load latest.';
+      }
+    }
+
+    async function pushToCloud(silent = false) {
+      if (!syncUrl || isSyncing) return;
+      isSyncing = true;
+      if (!silent) syncStatusEl.textContent = 'Saving to Google Sheets...';
+      try {
+        const payloadStr = JSON.stringify({ accounts, accountCurrencies, usdRate, holdings, bibitHoldings, goldHolding, familyGoal, categoryBudgets, subscriptions, customCategories, monthlyBudget, expenses });
+        const res = await fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payloadStr
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastCloudSnapshot = payloadStr;
+        syncStatusEl.textContent = `Auto-synced at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
+      } catch (err) {
+        syncStatusEl.textContent = 'Sync failed. Check your Apps Script URL and deploy permissions ("Anyone").';
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function pullFromCloud(silent = false) {
+      if (!syncUrl || isSyncing) return;
+      isSyncing = true;
+      if (!silent) syncStatusEl.textContent = 'Loading from Google Sheets...';
+      try {
+        const res = await fetch(syncUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rawText = await res.text();
+        if (!rawText || rawText === '{}' || rawText === lastCloudSnapshot) {
+          if (!silent) syncStatusEl.textContent = 'Already up to date.';
+          return;
+        }
+        const data = JSON.parse(rawText);
+        if (data.accounts && typeof data.accounts === 'object') {
+          accounts = data.accounts;
+          saveAccounts();
+        }
+        if (data.accountCurrencies && typeof data.accountCurrencies === 'object') {
+          accountCurrencies = data.accountCurrencies;
+          saveCurrencies();
+        }
+        if (typeof data.usdRate === 'number' && data.usdRate > 0) {
+          usdRate = data.usdRate;
+          saveUsdRate(usdRate);
+        }
+        if (Array.isArray(data.holdings)) {
+          holdings = data.holdings;
+          saveHoldings();
+        }
+        if (Array.isArray(data.bibitHoldings)) {
+          bibitHoldings = data.bibitHoldings;
+          saveBibitHoldings();
+        }
+        if (data.goldHolding && typeof data.goldHolding === 'object') {
+          goldHolding = {
+            grams: Number(data.goldHolding.grams) || 0,
+            pricePerGram: Number(data.goldHolding.pricePerGram) || 1500000,
+            priceMode: data.goldHolding.priceMode || 'spot'
+          };
+          saveGoldHolding();
+        }
+        if (data.familyGoal && data.familyGoal.name && data.familyGoal.target > 0) {
+          familyGoal = data.familyGoal;
+          saveFamilyGoal();
+        }
+        if (Array.isArray(data.expenses)) {
+          expenses = data.expenses;
+          saveExpenses();
+        }
+        if (data.categoryBudgets && typeof data.categoryBudgets === 'object') {
+          categoryBudgets = data.categoryBudgets;
+          saveCategoryBudgets();
+        }
+        if (Array.isArray(data.subscriptions)) {
+          subscriptions = data.subscriptions;
+          saveSubscriptions();
+        }
+        if (Array.isArray(data.customCategories)) {
+          customCategories = data.customCategories;
+          saveCustomCategories();
+        }
+        if (typeof data.monthlyBudget === 'number' && data.monthlyBudget > 0) {
+          monthlyBudget = data.monthlyBudget;
+          saveBudget(monthlyBudget);
+        }
+        lastCloudSnapshot = rawText;
+        renderAll();
+        syncStatusEl.textContent = `Synced ${expenses.length} entries from Google Sheets at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
+      } catch (err) {
+        if (!silent) syncStatusEl.textContent = 'Could not load from Google Sheets. Check your URL and permissions.';
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function renderAll() {
+      updateSyncButtons();
+      syncCategorySelects();
+      renderBalances();
+      renderEngagement();
+      renderPortfolio();
+      renderBudget();
+      renderSubscriptions();
+      renderExpenses();
+    }
+
+    function renderBalanceEditor() {
+      usdRateInput.value = usdRate;
+      balancesInputs.innerHTML = '';
+      const entries = Object.entries(accounts);
+      entries.forEach(([name, bal]) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2';
+
+        const lbl = document.createElement('label');
+        lbl.className = 'text-xs font-medium text-slate-200 truncate';
+        lbl.textContent = name;
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-1.5';
+
+        const curSel = document.createElement('select');
+        curSel.dataset.currencyFor = name;
+        curSel.className = 'rounded-md bg-slate-800 border border-slate-600 px-1.5 py-1 text-[11px] text-white';
+        ['IDR', 'USD'].forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          if (getAccountCurrency(name) === c) opt.selected = true;
+          curSel.appendChild(opt);
+        });
+
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = 'any';
+        inp.dataset.account = name;
+        inp.value = bal;
+        inp.className = 'w-24 rounded-lg bg-slate-800 border border-slate-600 px-2 py-1 text-xs text-white text-right focus:border-emerald-400 focus:outline-none';
+
+        right.appendChild(curSel);
+        right.appendChild(inp);
+
+        if (entries.length > 1) {
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.textContent = '×';
+          removeBtn.title = `Remove ${name}`;
+          removeBtn.className = 'text-slate-400 hover:text-rose-400 text-sm font-bold px-1 cursor-pointer';
+
+          const confirmWrap = document.createElement('span');
+          confirmWrap.className = 'hidden items-center gap-1';
+          const yesDelBtn = document.createElement('button');
+          yesDelBtn.type = 'button';
+          yesDelBtn.textContent = 'Delete?';
+          yesDelBtn.className = 'rounded bg-rose-500 hover:bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 cursor-pointer';
+          const noDelBtn = document.createElement('button');
+          noDelBtn.type = 'button';
+          noDelBtn.textContent = 'Cancel';
+          noDelBtn.className = 'rounded bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] font-medium px-1.5 py-0.5 cursor-pointer';
+
+          removeBtn.addEventListener('click', () => {
+            removeBtn.classList.add('hidden');
+            confirmWrap.classList.remove('hidden');
+            confirmWrap.classList.add('inline-flex');
+          });
+          noDelBtn.addEventListener('click', () => {
+            confirmWrap.classList.add('hidden');
+            confirmWrap.classList.remove('inline-flex');
+            removeBtn.classList.remove('hidden');
+          });
+          yesDelBtn.addEventListener('click', () => {
+            deletedAccountHistory.push({
+              name,
+              balance: Number(accounts[name]) || 0,
+              currency: getAccountCurrency(name)
+            });
+            delete accounts[name];
+            delete accountCurrencies[name];
+            saveAccounts();
+            saveCurrencies();
+            renderBalanceEditor();
+            renderAll();
+            updateUndoAccountBtnUI();
+            triggerAutoPush();
+            showAccountUndoToast(name);
+          });
+
+          confirmWrap.appendChild(yesDelBtn);
+          confirmWrap.appendChild(noDelBtn);
+          right.appendChild(removeBtn);
+          right.appendChild(confirmWrap);
+        }
+
+        wrapper.appendChild(lbl);
+        wrapper.appendChild(right);
+        balancesInputs.appendChild(wrapper);
+      });
+    }
+
+    // Edit & Hide Balances Handlers
+    toggleHideBalancesBtn.addEventListener('click', () => {
+      balancesHidden = !balancesHidden;
+      renderBalances();
+      renderPortfolio();
+    });
+
+    toggleEditBalancesBtn.addEventListener('click', () => {
+      renderBalanceEditor();
+      balancesForm.classList.toggle('hidden');
+    });
+
+    addAccountBtn.addEventListener('click', () => {
+      const name = newAccountNameInput.value.trim();
+      const bal = parseFloat(newAccountBalInput.value);
+      const cur = newAccountCurrencySelect.value;
+      if (!name) return;
+      accounts[name] = isNaN(bal) ? 0 : bal;
+      accountCurrencies[name] = cur;
+      saveAccounts();
+      saveCurrencies();
+      newAccountNameInput.value = '';
+      newAccountBalInput.value = '';
+      renderBalanceEditor();
+      renderAll();
+      triggerAutoPush();
+    });
+
+    cancelBalancesBtn.addEventListener('click', () => {
+      balancesForm.classList.add('hidden');
+    });
+
+    balancesForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newRate = parseFloat(usdRateInput.value);
+      if (!isNaN(newRate) && newRate > 0) {
+        usdRate = newRate;
+        saveUsdRate(usdRate);
+      }
+      balancesInputs.querySelectorAll('input[data-account]').forEach((inp) => {
+        const val = parseFloat(inp.value);
+        if (!isNaN(val)) {
+          accounts[inp.dataset.account] = val;
+        }
+      });
+      balancesInputs.querySelectorAll('select[data-currency-for]').forEach((sel) => {
+        accountCurrencies[sel.dataset.currencyFor] = sel.value;
+      });
+      saveAccounts();
+      saveCurrencies();
+      balancesForm.classList.add('hidden');
+      renderAll();
+      triggerAutoPush();
+    });
+
+    // Engagement & Quick Tap Handlers
+    toggleEditGoalBtn.addEventListener('click', () => {
+      goalNameInput.value = familyGoal.name;
+      goalTargetInput.value = familyGoal.target;
+      goalForm.classList.toggle('hidden');
+    });
+
+    goalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = goalNameInput.value.trim();
+      const target = parseFloat(goalTargetInput.value);
+      if (!name || isNaN(target) || target <= 0) return;
+      familyGoal = { name, target };
+      saveFamilyGoal();
+      goalForm.classList.add('hidden');
+      renderEngagement();
+      triggerAutoPush();
+    });
+
+    document.querySelectorAll('.quick-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setEntryType('expense');
+        nameInput.value = btn.dataset.quickName || '';
+        categoryInput.value = btn.dataset.quickCat || 'Other';
+        amountInput.focus();
+      });
+    });
+
+    // Portfolio Handlers
+    togglePortfolioBtn.addEventListener('click', () => {
+      portfolioPanel.classList.toggle('hidden');
+    });
+
+    stockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ticker = stockTickerInput.value.trim().toUpperCase();
+      const shares = parseFloat(stockSharesInput.value);
+      const price = parseFloat(stockPriceInput.value);
+      if (!ticker || isNaN(shares) || shares <= 0 || isNaN(price) || price <= 0) return;
+
+      const existing = holdings.find((h) => h.ticker === ticker);
+      if (existing) {
+        existing.shares = Number((existing.shares + shares).toFixed(6));
+        existing.price = price;
+      } else {
+        holdings.push({ ticker, shares, price });
+      }
+      stockForm.reset();
+      syncGotradeFromHoldings();
+    });
+
+    bibitBondForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = bondNameInput.value.trim();
+      const units = parseFloat(bondPrincipalInput.value);
+      const nav = parseFloat(bondPriceInput.value);
+      if (!name || isNaN(units) || units <= 0 || isNaN(nav) || nav <= 0) return;
+
+      const existing = bibitHoldings.find((b) => b.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.units = Number(((existing.units || 0) + units).toFixed(4));
+        existing.nav = nav;
+      } else {
+        bibitHoldings.push({ name, units, nav });
+      }
+      bibitBondForm.reset();
+      syncBibitFromHoldings();
+    });
+
+    goldForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const grams = parseFloat(goldGramsInput.value);
+      const price = parseFloat(goldPriceGramInput.value);
+      if (isNaN(grams) || grams < 0 || isNaN(price) || price <= 0) return;
+      goldHolding = { grams, pricePerGram: price, priceMode: goldPriceModeSelect.value || 'spot' };
+      goldStatusEl.textContent = `Tersimpan: ${grams} gram @ ${formatRupiah(price)}/gr.`;
+      syncGoldBalance();
+    });
+
+    goldPriceModeSelect.addEventListener('change', () => {
+      goldHolding.priceMode = goldPriceModeSelect.value;
+      saveGoldHolding();
+    });
+
+    fetchGoldPriceBtn.addEventListener('click', () => fetchLiveGoldPrice(false));
+    refreshUsdRateBtn.addEventListener('click', () => fetchLiveUsdRate(false));
+
+    // Cloud Sync Handlers
+    toggleSyncSetupBtn.addEventListener('click', () => {
+      syncUrlInput.value = syncUrl;
+      syncSetupForm.classList.toggle('hidden');
+    });
+
+    syncSetupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = syncUrlInput.value.trim();
+      if (!url) return;
+      syncUrl = url;
+      saveSyncUrl(url);
+      syncSetupForm.classList.add('hidden');
+      syncStatusEl.textContent = 'URL saved! Auto-syncing with Google Sheets...';
+      updateSyncButtons();
+      pullFromCloud(false);
+    });
+
+    copySyncLinkBtn.addEventListener('click', () => {
+      if (!syncUrl) return;
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const shareUrl = `${base}?sync=${encodeURIComponent(syncUrl)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          syncStatusEl.textContent = 'Copied auto-login link! Bookmark or Add to Home Screen using that link.';
+        }).catch(() => {
+          syncStatusEl.textContent = shareUrl;
+        });
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          document.execCommand('copy');
+          syncStatusEl.textContent = 'Copied auto-login link! Bookmark or Add to Home Screen using that link.';
+        } catch (e) {
+          syncStatusEl.textContent = shareUrl;
+        }
+        document.body.removeChild(tmp);
+      }
+    });
+
+    syncPushBtn.addEventListener('click', () => pushToCloud(false));
+    syncPullBtn.addEventListener('click', () => pullFromCloud(false));
+
+    // Budget, Subscriptions, Gold Toggle & Custom Category Handlers
+    toggleGoldBtn.addEventListener('click', () => {
+      goldPanel.classList.toggle('hidden');
+    });
+
+    toggleSubsBtn.addEventListener('click', () => {
+      subsPanel.classList.toggle('hidden');
+    });
+
+    subsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = subNameInput.value.trim();
+      const amount = parseFloat(subAmountInput.value);
+      const account = subAccountSelect.value;
+      const day = Math.min(31, Math.max(1, parseInt(subDayInput.value, 10) || 1));
+      if (!name || isNaN(amount) || amount <= 0) return;
+
+      subscriptions.push({ id: Date.now(), name, amount, account, day, lastLoggedMonth: '' });
+      saveSubscriptions();
+      subsForm.reset();
+      subDayInput.value = '1';
+      processDueSubscriptions();
+      renderSubscriptions();
+      triggerAutoPush();
+    });
+
+    categoryInput.addEventListener('change', () => {
+      customCatWrap.classList.toggle('hidden', categoryInput.value !== 'Other');
+      if (categoryInput.value === 'Other') customCatInput.focus();
+    });
+
+    addCustomCatBtn.addEventListener('click', () => {
+      const newCat = customCatInput.value.trim();
+      if (!newCat) return;
+      if (!getAllExpenseCategories().some((c) => c.toLowerCase() === newCat.toLowerCase())) {
+        customCategories.push(newCat);
+        saveCustomCategories();
+      }
+      syncCategorySelects();
+      categoryInput.value = newCat;
+      customCatInput.value = '';
+      customCatWrap.classList.add('hidden');
+      triggerAutoPush();
+    });
+
+    toggleEditBudgetBtn.addEventListener('click', () => {
+      const selectedCat = budgetCatSelect.value;
+      budgetInput.value = categoryBudgets[selectedCat] || '';
+      budgetForm.classList.toggle('hidden');
+    });
+
+    budgetCatSelect.addEventListener('change', () => {
+      budgetInput.value = categoryBudgets[budgetCatSelect.value] || '';
+    });
+
+    budgetForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cat = budgetCatSelect.value;
+      const val = parseFloat(budgetInput.value);
+      if (!cat || isNaN(val) || val <= 0) return;
+      categoryBudgets[cat] = val;
+      saveCategoryBudgets();
+      budgetForm.classList.add('hidden');
+      renderBudget();
+      triggerAutoPush();
+    });
+
+    function setEntryType(nextType) {
+      entryType = nextType;
+      const inactive = 'rounded-lg text-slate-600 hover:text-slate-900 px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer';
+      typeExpenseBtn.className = nextType === 'expense'
+        ? 'rounded-lg bg-white text-slate-900 shadow-xs px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer'
+        : inactive;
+      typeIncomeBtn.className = nextType === 'income'
+        ? 'rounded-lg bg-white text-emerald-700 shadow-xs px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer'
+        : inactive;
+      typeTransferBtn.className = nextType === 'transfer'
+        ? 'rounded-lg bg-white text-indigo-700 shadow-xs px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer'
+        : inactive;
+
+      if (nextType === 'transfer') {
+        categoryFieldWrap.classList.add('hidden');
+        toAccountWrap.classList.remove('hidden');
+        accountLabel.textContent = 'From Account';
+        submitEntryBtn.textContent = 'Transfer Funds';
+        nameInput.required = false;
+        nameInput.placeholder = 'Optional note (e.g., Monthly invest)';
+      } else {
+        categoryFieldWrap.classList.remove('hidden');
+        toAccountWrap.classList.add('hidden');
+        nameInput.required = true;
+        nameInput.placeholder = 'e.g., Iced coffee';
+        if (nextType === 'income') {
+          accountLabel.textContent = 'Add To Account';
+          submitEntryBtn.textContent = 'Add Income / Top-Up';
+          categoryInput.disabled = true;
+        } else {
+          accountLabel.textContent = 'Paid From';
+          submitEntryBtn.textContent = 'Add Expense';
+          categoryInput.disabled = false;
+        }
+      }
+    }
+
+    typeExpenseBtn.addEventListener('click', () => setEntryType('expense'));
+    typeIncomeBtn.addEventListener('click', () => setEntryType('income'));
+    typeTransferBtn.addEventListener('click', () => setEntryType('transfer'));
+
+    // Quick Chat Parser
+    function parseChatExpense(text) {
+      const amountMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(k|rb|ribu|m|jt|juta)?\s*(?:idr|rp)?/i);
+      if (!amountMatch) return null;
+
+      let numStr = amountMatch[1];
+      const suffix = (amountMatch[2] || '').toLowerCase();
+
+      if (suffix) {
+        numStr = numStr.replace(',', '.');
+      } else if (/^\d{1,3}(\.\d{3})+$/.test(numStr)) {
+        numStr = numStr.replace(/\./g, '');
+      } else {
+        numStr = numStr.replace(/,/g, '');
+      }
+
+      let amount = parseFloat(numStr);
+      if (isNaN(amount) || amount <= 0) return null;
+
+      if (suffix === 'k' || suffix === 'rb' || suffix === 'ribu') amount *= 1000;
+      if (suffix === 'm' || suffix === 'jt' || suffix === 'juta') amount *= 1000000;
+
+      const account = guessAccount(text);
+      const isIncome = /\b(income|salary|gaji|topup|top-up|top up|deposit|bonus|received|to my)\b/i.test(text);
+
+      let cleaned = text.replace(amountMatch[0], ' ');
+      Object.keys(accounts).forEach((accName) => {
+        const escaped = accName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        cleaned = cleaned.replace(new RegExp('\\b' + escaped + '\\b', 'gi'), ' ');
+      });
+      cleaned = cleaned.replace(/\b(dari|ke|pakai|lewat|via|from|to|into|using|with|on|my|saldo|rekening|akun|balance|account|idr|rp|debit card|credit card|debit|credit|e-wallet|ewallet|gopay|ovo|dana|bibit|gotrade|emas fisik|shares|cash|tunai)\b/gi, ' ');
+      cleaned = cleaned.replace(/\s+/g, ' ').trim();
+      const name = cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : (isIncome ? 'Top-Up' : 'Quick Expense');
+
+      return {
+        name,
+        amount,
+        account,
+        type: isIncome ? 'income' : 'expense',
+        category: isIncome ? 'Income / Top-Up' : guessCategory(name + ' ' + text),
+        date: getTodayString()
+      };
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      const parsed = parseChatExpense(text);
+      if (!parsed) {
+        chatReply.textContent = 'Could not find an amount. Try something like: "coffee 25k from debit card"';
+        chatReply.classList.remove('hidden');
+        return;
+      }
+
+      addExpenseRecord(parsed);
+      const actionWord = parsed.type === 'income' ? 'added to' : 'deducted from';
+      chatReply.textContent = `Logged "${parsed.name}" (${formatRupiah(parsed.amount)}) under ${parsed.category}, ${actionWord} ${parsed.account}.`;
+      chatReply.classList.remove('hidden');
+      chatInput.value = '';
+    });
+
+    // Tabs
+    function switchInputTab(activeTab) {
+      const activeCls = 'pb-2.5 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 cursor-pointer';
+      const inactiveCls = 'pb-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer';
+      tabManual.className = activeTab === 'manual' ? activeCls : inactiveCls;
+      tabBill.className = activeTab === 'bill' ? activeCls : inactiveCls;
+      tabNotif.className = activeTab === 'notif' ? activeCls : inactiveCls;
+
+      form.classList.toggle('hidden', activeTab !== 'manual');
+      billPanel.classList.toggle('hidden', activeTab !== 'bill');
+      notifPanel.classList.toggle('hidden', activeTab !== 'notif');
+    }
+
+    if (toggleAddUpdateBtn && addUpdateContainer) {
+      toggleAddUpdateBtn.addEventListener('click', () => {
+        const isHidden = addUpdateContainer.classList.toggle('hidden');
+        toggleAddUpdateBtn.setAttribute('aria-expanded', String(!isHidden));
+        if (toggleAddUpdateChevron) {
+          toggleAddUpdateChevron.textContent = isHidden ? '▾' : '▴';
+        }
+        if (!isHidden) {
+          addUpdateContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    tabManual.addEventListener('click', () => switchInputTab('manual'));
+    tabBill.addEventListener('click', () => switchInputTab('bill'));
+    tabNotif.addEventListener('click', () => switchInputTab('notif'));
+
+    // Smart Bank & E-Wallet Notification Parser
+    function parseNotificationLines(rawText) {
+      const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const detected = [];
+
+      lines.forEach((line) => {
+        const amtMatch = line.match(/(\+?\s*(?:rp\.?|idr)?\s*\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d+)?\s*(?:k|rb|ribu|jt|juta|m)?\s*(?:rp|idr)?)/i);
+        if (!amtMatch) return;
+
+        let rawAmt = amtMatch[0].replace(/rp\.?|idr|\+/gi, '').trim().toLowerCase();
+        let mult = 1;
+        if (/(k|rb|ribu)$/.test(rawAmt)) {
+          mult = 1000;
+          rawAmt = rawAmt.replace(/(k|rb|ribu)$/, '').trim();
+        } else if (/(jt|juta|m)$/.test(rawAmt)) {
+          mult = 1000000;
+          rawAmt = rawAmt.replace(/(jt|juta|m)$/, '').trim();
+        }
+
+        if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(rawAmt)) {
+          rawAmt = rawAmt.replace(/\.(\d{3})/g, '$1').replace(',', '.');
+        } else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(rawAmt)) {
+          rawAmt = rawAmt.replace(/,/g, '');
+        }
+
+        const amount = parseFloat(rawAmt) * mult;
+        if (isNaN(amount) || amount <= 0) return;
+
+        const isIncome = /\b(masuk|kredit|credit|received|terima|topup|top-up|top up|refund|gaji|salary)\b|\+\s*(?:rp|idr)/i.test(line);
+        const account = guessAccount(line);
+
+        let name = '';
+        const merchantMatch = line.match(/\b(?:di|at|ke|dari|from|merchant)\s+([A-Za-z0-9\s&'\-\.]{2,35}?)(?=\s+(?:berhasil|sukses|via|using|from|rp|idr|pada|on|$))/i);
+        if (merchantMatch) {
+          name = merchantMatch[1].trim();
+        } else {
+          name = line
+            .replace(amtMatch[0], ' ')
+            .replace(/\b(pembayaran|payment|transaksi|transaction|mutasi|debit|kredit|credit|qris|berhasil|sukses|success|via|dari|from|ke|to|di|at|pada|saldo|balance|rp|idr|bca|mandiri|bri|bni|gopay|ovo|dana|shopeepay)\b/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+        if (!name) name = isIncome ? 'Incoming Transfer' : 'Bank / E-Wallet Transaction';
+        name = name.charAt(0).toUpperCase() + name.slice(1);
+
+        detected.push({
+          name,
+          amount,
+          type: isIncome ? 'income' : 'expense',
+          category: isIncome ? 'Income / Top-Up' : guessCategory(name + ' ' + line),
+          account,
+          selected: true
+        });
+      });
+
+      return detected;
+    }
+
+    function renderParsedNotifs(items) {
+      pendingNotifItems = items;
+      parsedNotifList.innerHTML = '';
+
+      if (items.length === 0) {
+        parsedNotifBox.classList.add('hidden');
+        notifStatus.textContent = 'No transactions detected. Make sure the line includes an amount like "Rp 25.000" or "25k".';
+        notifStatus.classList.remove('hidden');
+        return;
+      }
+
+      notifStatus.textContent = `Detected ${items.length} transaction(s). Review and click Add below.`;
+      notifStatus.classList.remove('hidden');
+      parsedNotifBox.classList.remove('hidden');
+
+      items.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs';
+
+        const left = document.createElement('label');
+        left.className = 'flex items-center gap-2 cursor-pointer min-w-0';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = item.selected;
+        cb.addEventListener('change', () => {
+          pendingNotifItems[idx].selected = cb.checked;
+        });
+
+        const info = document.createElement('span');
+        info.className = 'font-medium text-slate-800 truncate';
+        info.textContent = `${item.name} · ${item.category} · ${item.account}`;
+
+        left.appendChild(cb);
+        left.appendChild(info);
+
+        const amt = document.createElement('span');
+        amt.className = item.type === 'income'
+          ? 'font-semibold text-emerald-600 shrink-0'
+          : 'font-semibold text-slate-800 shrink-0';
+        amt.textContent = (item.type === 'income' ? '+' : '-') + formatRupiah(item.amount);
+
+        li.appendChild(left);
+        li.appendChild(amt);
+        parsedNotifList.appendChild(li);
+      });
+    }
+
+    trySampleNotifBtn.addEventListener('click', () => {
+      const sample = [
+        'Pembayaran QRIS Rp 28.000 di Kopi Kenangan berhasil via GoPay',
+        'Transaksi Debit Rp 145.000 di Indomaret menggunakan Debit Card',
+        'Mutasi Kredit +Rp 500.000 masuk ke Debit Card'
+      ].join('\n');
+      notifInput.value = sample;
+      renderParsedNotifs(parseNotificationLines(sample));
+    });
+
+    parseNotifBtn.addEventListener('click', () => {
+      const text = notifInput.value.trim();
+      if (!text) return;
+      renderParsedNotifs(parseNotificationLines(text));
+    });
+
+    confirmNotifBtn.addEventListener('click', () => {
+      const selected = pendingNotifItems.filter((i) => i.selected);
+      if (selected.length === 0) return;
+
+      selected.forEach((item) => {
+        addExpenseRecord({
+          name: item.name,
+          amount: item.amount,
+          category: item.category,
+          account: item.account,
+          type: item.type,
+          date: getTodayString()
+        });
+      });
+
+      pendingNotifItems = [];
+      parsedNotifBox.classList.add('hidden');
+      notifStatus.textContent = `Logged ${selected.length} transaction(s) and updated your balances!`;
+      notifInput.value = '';
+    });
+
+    // Bill Text Parser
+    function parseBillText(rawText) {
+      const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const items = [];
+
+      lines.forEach((line) => {
+        if (/^(subtotal|total|tax|pajak|service|change|kembali|cash|tunai|date|tanggal)/i.test(line)) {
+          return;
+        }
+        const match = line.match(/^(.+?)\s+(?:rp\.?|idr)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?\s*(?:k|rb)?)$/i);
+        if (match) {
+          const itemName = match[1].replace(/^[\-\*\d\.]+\s*/, '').trim();
+          let rawAmt = match[2].toLowerCase().trim();
+          let mult = 1;
+          if (rawAmt.endsWith('k') || rawAmt.endsWith('rb')) {
+            mult = 1000;
+            rawAmt = rawAmt.replace(/[krb]+$/, '').trim();
+          }
+          if (/^\d{1,3}(\.\d{3})+$/.test(rawAmt)) {
+            rawAmt = rawAmt.replace(/\./g, '');
+          } else if (/^\d{1,3}(,\d{3})+$/.test(rawAmt)) {
+            rawAmt = rawAmt.replace(/,/g, '');
+          }
+          const amount = parseFloat(rawAmt) * mult;
+          if (itemName && !isNaN(amount) && amount > 0) {
+            items.push({
+              name: itemName,
+              amount,
+              category: guessCategory(itemName),
+              selected: true
+            });
+          }
+        }
+      });
+
+      return items;
+    }
+
+    function showParsedBillItems(items, sourceLabel) {
+      pendingBillItems = items;
+      parsedBillList.innerHTML = '';
+
+      if (items.length === 0) {
+        parsedBillBox.classList.add('hidden');
+        billStatus.textContent = `No clear line items found in ${sourceLabel}. Try pasting lines like "Coffee 25000".`;
+        billStatus.classList.remove('hidden');
+        return;
+      }
+
+      billStatus.textContent = `Found ${items.length} item(s) from ${sourceLabel}. Review and click Add below.`;
+      billStatus.classList.remove('hidden');
+      parsedBillBox.classList.remove('hidden');
+
+      items.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs';
+
+        const left = document.createElement('label');
+        left.className = 'flex items-center gap-2 cursor-pointer';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = item.selected;
+        cb.addEventListener('change', () => {
+          pendingBillItems[idx].selected = cb.checked;
+        });
+
+        const title = document.createElement('span');
+        title.className = 'font-medium text-slate-800';
+        title.textContent = `${item.name} (${item.category})`;
+
+        left.appendChild(cb);
+        left.appendChild(title);
+
+        const amt = document.createElement('span');
+        amt.className = 'font-semibold text-emerald-700';
+        amt.textContent = formatRupiah(item.amount);
+
+        li.appendChild(left);
+        li.appendChild(amt);
+        parsedBillList.appendChild(li);
+      });
+    }
+
+    billFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (file.type.startsWith('text/') || /\.(txt|csv)$/i.test(file.name)) {
+        const text = await file.text();
+        showParsedBillItems(parseBillText(text), file.name);
+        return;
+      }
+
+      if (file.type.startsWith('image/')) {
+        billStatus.textContent = `Reading ${file.name} with OCR... (this may take a few seconds)`;
+        billStatus.classList.remove('hidden');
+        parsedBillBox.classList.add('hidden');
+
+        try {
+          if (typeof Tesseract === 'undefined') {
+            throw new Error('OCR library unavailable');
+          }
+          const result = await Tesseract.recognize(file, 'eng');
+          const items = parseBillText(result.data.text || '');
+          showParsedBillItems(items, file.name);
+        } catch (err) {
+          billStatus.textContent = 'Could not read image automatically. You can paste the bill text below instead.';
+          billStatus.classList.remove('hidden');
+        }
+      }
+    });
+
+    trySampleBillBtn.addEventListener('click', () => {
+      const sample = [
+        'Iced Americano 28.000',
+        'Chicken Sandwich 45.000',
+        'GrabCar Home 32.000',
+        'Subtotal 105.000'
+      ].join('\n');
+      billPaste.value = sample;
+      showParsedBillItems(parseBillText(sample), 'Sample Receipt');
+    });
+
+    parsePasteBtn.addEventListener('click', () => {
+      const text = billPaste.value.trim();
+      if (!text) return;
+      showParsedBillItems(parseBillText(text), 'pasted text');
+    });
+
+    confirmBillBtn.addEventListener('click', () => {
+      const selected = pendingBillItems.filter((i) => i.selected);
+      if (selected.length === 0) return;
+
+      const account = billAccountSelect.value;
+      selected.forEach((item) => {
+        addExpenseRecord({
+          name: item.name,
+          amount: item.amount,
+          category: item.category,
+          account,
+          date: getTodayString()
+        });
+      });
+
+      pendingBillItems = [];
+      parsedBillBox.classList.add('hidden');
+      billStatus.textContent = `Added ${selected.length} expense(s) and deducted from ${account}!`;
+      billPaste.value = '';
+      billFileInput.value = '';
+    });
+
+    // Manual Form Submit
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+      const category = categoryInput.value;
+      const account = accountInput.value;
+      const toAccount = toAccountInput.value;
+      const date = dateInput.value || getTodayString();
+
+      if (entryType === 'transfer') {
+        if (isNaN(amount) || amount <= 0 || account === toAccount) {
+          errorEl.textContent = 'Choose two different accounts and an amount greater than 0.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        errorEl.classList.add('hidden');
+        addExpenseRecord({
+          name: name || `Transfer: ${account} → ${toAccount}`,
+          amount,
+          account,
+          toAccount,
+          date,
+          type: 'transfer'
+        });
+        form.reset();
+        dateInput.value = getTodayString();
+        setEntryType('transfer');
+        return;
+      }
+
+      if (!name || isNaN(amount) || amount <= 0) {
+        errorEl.textContent = 'Please enter a description and a valid amount greater than 0.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+      addExpenseRecord({ name, amount, category, account, date, type: entryType });
+
+      form.reset();
+      dateInput.value = getTodayString();
+      nameInput.focus();
+    });
+
+    // CSV Export
+    exportBtn.addEventListener('click', () => {
+      if (expenses.length === 0) return;
+
+      const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = [
+        ['Date', 'Type', 'Item', 'Category', 'Account', 'Amount'],
+        ...expenses.map((item) => [
+          item.date || '',
+          item.type === 'income' ? 'Income' : 'Expense',
+          item.name,
+          item.category,
+          item.account || 'Debit Card',
+          item.amount
+        ])
+      ];
+
+      const csvContent = rows.map((row) => row.map(escapeCsv).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `expenses_${getTodayString()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    backupJsonBtn.addEventListener('click', () => {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        accounts,
+        monthlyBudget,
+        expenses
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `expense_logger_backup_${getTodayString()}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    restoreJsonInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (data.accounts && typeof data.accounts === 'object') {
+          accounts = data.accounts;
+          saveAccounts();
+        }
+        if (Array.isArray(data.expenses)) {
+          expenses = data.expenses;
+          saveExpenses();
+        }
+        if (typeof data.monthlyBudget === 'number' && data.monthlyBudget > 0) {
+          monthlyBudget = data.monthlyBudget;
+          saveBudget(monthlyBudget);
+        }
+        renderAll();
+        chatReply.textContent = `Restored ${expenses.length} entries and ${Object.keys(accounts).length} accounts from backup!`;
+        chatReply.classList.remove('hidden');
+      } catch (err) {
+        chatReply.textContent = 'Invalid backup file. Please choose a valid JSON backup.';
+        chatReply.classList.remove('hidden');
+      }
+      restoreJsonInput.value = '';
+    });
+
+    accountInput.addEventListener('change', updateAmountLabel);
+    filterInput.addEventListener('change', renderExpenses);
+    if (trendOwnerFilter) {
+      trendOwnerFilter.addEventListener('change', () => renderBreakdown());
+    }
+    if (trendCatDropdownBtn && trendCatDropdownPanel) {
+      trendCatDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = trendCatDropdownPanel.classList.toggle('hidden');
+        trendCatDropdownBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      trendCatDropdownPanel.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', () => {
+        if (!trendCatDropdownPanel.classList.contains('hidden')) {
+          trendCatDropdownPanel.classList.add('hidden');
+          trendCatDropdownBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    if (trendCatSelectAllBtn) {
+      trendCatSelectAllBtn.addEventListener('click', () => {
+        selectedTrendCategories = null;
+        renderTrendCategoryCheckboxes(getAllExpenseCategories());
+        renderBreakdown();
+      });
+    }
+    if (trendCatClearAllBtn) {
+      trendCatClearAllBtn.addEventListener('click', () => {
+        selectedTrendCategories = new Set();
+        renderTrendCategoryCheckboxes(getAllExpenseCategories());
+        renderBreakdown();
+      });
+    }
+    if (breakdownMonthFilter) {
+      breakdownMonthFilter.addEventListener('change', () => renderBreakdown());
+    }
+
+    const deletedAccountHistory = [];
+    function updateUndoAccountBtnUI() {
+      if (!undoAccountDeleteBtn) return;
+      undoAccountDeleteBtn.classList.toggle('hidden', deletedAccountHistory.length === 0);
+      if (deletedAccountHistory.length > 0) {
+        undoAccountDeleteBtn.textContent = deletedAccountHistory.length > 1
+          ? `↩️ Undo Delete (${deletedAccountHistory.length})`
+          : '↩️ Undo Delete';
+      }
+    }
+
+    function restoreLastDeletedAccount() {
+      if (deletedAccountHistory.length === 0) return;
+      const snap = deletedAccountHistory.pop();
+      accounts[snap.name] = snap.balance;
+      accountCurrencies[snap.name] = snap.currency || 'IDR';
+      saveAccounts();
+      saveCurrencies();
+      renderBalanceEditor();
+      renderAll();
+      updateUndoAccountBtnUI();
+      triggerAutoPush();
+      const existingToast = document.getElementById('undo-account-toast');
+      if (existingToast) existingToast.remove();
+      if (typeof showInteractiveToast === 'function') {
+        showInteractiveToast(`↩️ Account "${snap.name}" restored!`, 'income');
+      }
+    }
+
+    function showAccountUndoToast(accName) {
+      let toast = document.getElementById('undo-account-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'undo-account-toast';
+        document.body.appendChild(toast);
+      }
+      toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2.5 rounded-full shadow-xl bg-slate-900 text-white text-xs font-medium max-w-[92vw]';
+      toast.innerHTML = '';
+
+      const label = document.createElement('span');
+      label.className = 'truncate';
+      label.textContent = `🗑️ Account "${accName}" deleted`;
+
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'shrink-0 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 text-[11px] cursor-pointer transition-colors';
+      undoBtn.textContent = '↩️ Undo';
+      undoBtn.addEventListener('click', () => {
+        clearTimeout(toast._hideTimer);
+        restoreLastDeletedAccount();
+      });
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'shrink-0 text-slate-400 hover:text-white font-bold px-1 cursor-pointer';
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', () => {
+        clearTimeout(toast._hideTimer);
+        toast.remove();
+      });
+
+      toast.appendChild(label);
+      toast.appendChild(undoBtn);
+      toast.appendChild(closeBtn);
+
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        if (toast && toast.parentNode) toast.remove();
+      }, 7000);
+    }
+
+    if (undoAccountDeleteBtn) {
+      undoAccountDeleteBtn.addEventListener('click', restoreLastDeletedAccount);
+    }
+
+    if (exportPdfBtn) {
+      exportPdfBtn.addEventListener('click', () => {
+        const filtered = getDateFilteredExpenses().filter((item) => {
+          const catOk = filterInput.value === 'All' || item.category === filterInput.value;
+          const q = searchInput.value.trim().toLowerCase();
+          const qOk = !q || (item.name || '').toLowerCase().includes(q) || (item.account || '').toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        if (filtered.length === 0) return;
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showInteractiveToast('PDF library is still loading. Please try again.', 'expense');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        // Header Banner
+        doc.setFillColor(5, 150, 105);
+        doc.rect(0, 0, 210, 28, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(16);
+        doc.setFont(undefined, 'bold');
+        doc.text('Laporan Keuangan Bapak & Ibu Gendhis', 14, 13);
+        doc.setFontSize(9);
+        doc.setFont(undefined, 'normal');
+        const fromStr = recapFromInput.value || 'All';
+        const toStr = recapToInput.value || 'All';
+        doc.text(`Period: ${fromStr} to ${toStr}  |  Generated: ${getTodayString()}  |  Rate: 1 USD = ${formatRupiah(usdRate)}`, 14, 21);
+
+        // Compute Summary Metrics
+        let totalSpent = 0;
+        let totalIncome = 0;
+        let bapakSpent = 0;
+        let ibuSpent = 0;
+        const catStats = {};
+
+        filtered.forEach((item) => {
+          const idr = itemAmountInIdr(item);
+          if (item.type === 'income') {
+            totalIncome += idr;
+          } else if (!item.type || item.type === 'expense') {
+            totalSpent += idr;
+            if (isWifeAccount(item.account)) ibuSpent += idr;
+            else bapakSpent += idr;
+            const cat = item.category || 'Other';
+            if (!catStats[cat]) catStats[cat] = { count: 0, total: 0 };
+            catStats[cat].count += 1;
+            catStats[cat].total += idr;
+          }
+        });
+
+        const netFlow = totalIncome - totalSpent;
+        const topCatEntry = Object.entries(catStats).sort((a, b) => b[1].total - a[1].total)[0];
+        const topCatLabel = topCatEntry ? `${topCatEntry[0]} (${formatRupiah(topCatEntry[1].total)})` : '-';
+
+        // Summary KPI Table
+        doc.autoTable({
+          startY: 34,
+          head: [['Total Spent', 'Total Income', 'Net Cashflow', 'Top Category']],
+          body: [[
+            formatRupiah(totalSpent),
+            formatRupiah(totalIncome),
+            formatRupiah(netFlow),
+            topCatLabel
+          ]],
+          theme: 'grid',
+          headStyles: { fillColor: [15, 23, 42], textColor: 255, fontSize: 8, fontStyle: 'bold' },
+          bodyStyles: { fontSize: 8, textColor: [30, 41, 59], fontStyle: 'bold' },
+          margin: { left: 14, right: 14 }
+        });
+
+        // Category Breakdown Table
+        const catRows = Object.entries(catStats)
+          .sort((a, b) => b[1].total - a[1].total)
+          .map(([cat, info]) => {
+            const pct = totalSpent > 0 ? ((info.total / totalSpent) * 100).toFixed(1) + '%' : '0%';
+            return [cat, String(info.count), formatRupiah(info.total), pct];
+          });
+
+        if (catRows.length > 0) {
+          doc.setTextColor(15, 23, 42);
+          doc.setFontSize(11);
+          doc.setFont(undefined, 'bold');
+          doc.text('Category Summary', 14, doc.lastAutoTable.finalY + 9);
+
+          doc.autoTable({
+            startY: doc.lastAutoTable.finalY + 12,
+            head: [['Category', 'Transactions', 'Total (IDR)', 'Share']],
+            body: catRows,
+            theme: 'striped',
+            headStyles: { fillColor: [16, 185, 129], textColor: 255, fontSize: 8 },
+            bodyStyles: { fontSize: 8 },
+            margin: { left: 14, right: 14 }
+          });
+        }
+
+        // Detailed Transactions Table
+        doc.setTextColor(15, 23, 42);
+        doc.setFontSize(11);
+        doc.setFont(undefined, 'bold');
+        doc.text(`Detailed Transactions (${filtered.length} items)`, 14, doc.lastAutoTable.finalY + 9);
+
+        const txRows = filtered.map((item) => {
+          const cur = item.currency || getAccountCurrency(item.account);
+          const owner = item.type === 'transfer'
+            ? 'Transfer'
+            : (isWifeAccount(item.account) ? 'Ibu' : 'Bapak');
+          const typeLabel = item.type === 'income' ? 'Income' : (item.type === 'transfer' ? 'Transfer' : 'Expense');
+          const accLabel = item.type === 'transfer'
+            ? `${item.account} -> ${item.toAccount || ''}`
+            : (item.account || '');
+          return [
+            item.date || '',
+            typeLabel,
+            owner,
+            item.name || '',
+            item.category || 'Other',
+            accLabel,
+            formatCurrency(item.amount, cur),
+            formatRupiah(itemAmountInIdr(item))
+          ];
+        });
+
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 12,
+          head: [['Date', 'Type', 'Owner', 'Item', 'Category', 'Account', 'Amount', 'IDR Eq.']],
+          body: txRows,
+          theme: 'striped',
+          headStyles: { fillColor: [5, 150, 105], textColor: 255, fontSize: 7.5 },
+          bodyStyles: { fontSize: 7.5, cellPadding: 2 },
+          columnStyles: {
+            0: { cellWidth: 20 },
+            1: { cellWidth: 15 },
+            2: { cellWidth: 14 },
+            6: { halign: 'right' },
+            7: { halign: 'right' }
+          },
+          didParseCell: (data) => {
+            if (data.section === 'body' && data.column.index === 1) {
+              if (data.cell.raw === 'Income') data.cell.styles.textColor = [5, 150, 105];
+              else if (data.cell.raw === 'Expense') data.cell.styles.textColor = [225, 29, 72];
+              else data.cell.styles.textColor = [37, 99, 235];
+            }
+          },
+          margin: { left: 14, right: 14 }
+        });
+
+        // Footer page numbers
+        const pageCount = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+          doc.setPage(i);
+          doc.setFontSize(8);
+          doc.setTextColor(148, 163, 184);
+          doc.text(`Gendhis Family Finance · Page ${i} of ${pageCount}`, 14, 290);
+        }
+
+        doc.save(`gendhis_finance_report_${getTodayString()}.pdf`);
+      });
+    }
+    searchInput.addEventListener('input', renderExpenses);
+    recapFromInput.addEventListener('change', renderExpenses);
+    recapToInput.addEventListener('change', renderExpenses);
+    dateSortSelect.addEventListener('change', renderExpenses);
+    clearDateRangeBtn.addEventListener('click', () => {
+      recapFromInput.value = '';
+      recapToInput.value = '';
+      renderExpenses();
+    });
+    dateInput.value = getTodayString();
+
+    renderAll();
+    processDueSubscriptions();
+    fetchLiveUsdRate(true);
+    checkDailyReminderNotification();
+
+    try {
+      const initParams = new URLSearchParams(window.location.search);
+      const deepNotif = initParams.get('notif');
+      if (deepNotif && deepNotif.trim()) {
+        if (addUpdateContainer) addUpdateContainer.classList.remove('hidden');
+        if (toggleAddUpdateBtn) toggleAddUpdateBtn.setAttribute('aria-expanded', 'true');
+        if (toggleAddUpdateChevron) toggleAddUpdateChevron.textContent = '▴';
+        switchInputTab('notif');
+        notifInput.value = deepNotif.trim();
+        renderParsedNotifs(parseNotificationLines(deepNotif.trim()));
+        notifPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (e) {}
+
+    if (syncUrl && autoSyncToggle.checked) {
+      pullFromCloud(true);
+    }
+
+    setInterval(() => {
+      if (syncUrl && autoSyncToggle.checked && editingId === null && balancesForm.classList.contains('hidden')) {
+        pullFromCloud(true);
+      }
+    }, 15000);
+  </script>
+</body>
+</html>
